@@ -9,7 +9,8 @@ An open-source, self-contained reference covering core statistical and machine l
 | [01_Core_Concepts.md](./01_Core_Concepts.md) | Comprehensive conceptual overview from statistical learning foundations to deep learning, including bias–variance tradeoffs, model diagnostics, regularization, splines, trees/ensembles, SVMs, PCA/PCR, and neural networks. |
 | [02_Formula_Reference.md](./02_Formula_Reference.md) | Compact mathematical reference pairing every essential equation with a concise one-line explanation. |
 | [03_Visual_Guide.md](./03_Visual_Guide.md) | Visual diagnostic and plot recognition guide covering 21 key curves, geometric intuitions, residual patterns, decision boundaries, and architecture diagrams. |
-| [04_Practice_Questions.md](./04_Practice_Questions.md) | Self-assessment exercises (True/False, Multiple Choice, Sketching Prompts, and Worked Calculations) with a complete answer key and explanations. |
+| [04_Practice_Questions.md](./04_Practice_Questions.md) | Self-assessment exercises (True/False, Multiple Choice, Sketching Prompts, Worked Calculations, and Extended Applied Traps) with a complete answer key and explanations. |
+| [05_Applied_Exercises_and_Case_Studies.md](./05_Applied_Exercises_and_Case_Studies.md) | Applied derivations and modeling patterns covering data regimes, interaction crossovers, inverse logistic boundaries, bootstrap OOB probabilities, nested subset rules, budget $s$ vs. penalty $\lambda$, bagging aggregation, piecewise basis sketching, and practical scaling/imbalance pitfalls. |
 
 ## Core Areas Covered
 

@@ -296,6 +296,75 @@ A comprehensive set of self-assessment questions spanning foundational theory, v
     - (b) A 2-hidden-layer network has $p = 100$ inputs, $L_1 = 50$ units, $L_2 = 20$ units, and $5$ output units. How many total parameters does it have?
 
 ---
+
+## Part E: Extended Applied Problems & High-Yield Traps (11 Exercises)
+
+62. **Flexible vs. Inflexible Methods Across Four Data Regimes:**
+    For each setting, state whether a **flexible** or **inflexible** statistical learning method is generally expected to perform better, and justify briefly:
+    - (a) Sample size $n$ is extremely large, and number of predictors $p$ is small.
+    - (b) Number of predictors $p$ is extremely large, and sample size $n$ is small.
+    - (c) The true relationship between predictors and response is highly nonlinear.
+    - (d) The error variance $\sigma^2 = \text{Var}(\varepsilon)$ is extremely high.
+
+63. **Interaction Crossover & Coefficient Magnitude Trap:**
+    A fitted linear model predicts annual compensation ($Y$, in thousands) using experience score $X_1$, test index $X_2$, group indicator $X_3 \in \{0, 1\}$, and interactions:
+    $$\hat{Y} = 40 + 15 X_1 + 0.05 X_2 + 24 X_3 + 0.02 X_1 X_2 - 8 X_1 X_3$$
+    - (a) Holding $X_1$ and $X_2$ fixed, for which values of $X_1$ does Group 0 ($X_3 = 0$) earn more than Group 1 ($X_3 = 1$)?
+    - (b) Predict $\hat{Y}$ for a Group 1 individual with $X_1 = 4.0$ and $X_2 = 100$.
+    - (c) **True or False:** Because the interaction coefficient $\hat{\beta}_4 = 0.02$ is numerically very small, there is very little evidence of an interaction between $X_1$ and $X_2$. Explain.
+
+64. **Inverse Logistic Regression (50% Probability Boundary):**
+    A logistic regression predicts task success ($Y = 1$) from preparation hours $X_1$ and baseline score $X_2$:
+    $$\log\left(\frac{P(Y = 1)}{1 - P(Y = 1)}\right) = -8.0 + 0.10 X_1 + 1.5 X_2$$
+    - (a) Compute $P(Y = 1)$ for $X_1 = 30$ and $X_2 = 3.0$.
+    - (b) How many preparation hours $X_1$ are needed for a person with $X_2 = 3.0$ to have exactly a **50%** chance of success?
+
+65. **LDA vs. QDA — Training vs. Test & Sample Size Scaling:**
+    - (a) If the true Bayes decision boundary is **linear**, which method (LDA or QDA) is expected to perform better on the **training set**? Which on the **test set**?
+    - (b) As sample size $n$ increases, does QDA's test accuracy relative to LDA tend to improve, decline, or stay unchanged? Why?
+    - (c) **True or False:** Even if the true Bayes boundary is linear, QDA will usually beat LDA on test error because QDA is flexible enough to represent a linear boundary.
+
+66. **Bootstrap Inclusion & Out-of-Bag (OOB) Probability:**
+    A bootstrap sample of size $n$ is drawn with replacement from $n$ original observations.
+    - (a) Show why the probability that observation $j$ is **not** in the bootstrap sample is $(1 - 1/n)^n$.
+    - (b) For $n = 4$, compute the exact probability that observation $j$ **is** included in the bootstrap sample at least once.
+    - (c) What are the limiting OOB and inclusion probabilities as $n \to \infty$?
+
+67. **LOOCV Random Seed Invariance:**
+    Suppose you run LOOCV for polynomial regression models of degrees 1–4 using `seed = 1`, then repeat LOOCV with `seed = 999`. Will the LOOCV errors change? Explain why or why not.
+
+68. **Subset Selection — Training RSS, Test MSE, & Nested-Subset Properties:**
+    Best subset, forward stepwise, and backward stepwise selection are all run on the same dataset ($p$ predictors).
+    - (a) Which of the three $k$-predictor models is guaranteed to have the smallest **training RSS**?
+    - (b) Which is guaranteed to have the smallest **test MSE**?
+    - (c) Mark **True or False** for each statement:
+      1. Predictors in Forward($k$) are always a subset of Forward($k+1$).
+      2. Predictors in Backward($k$) are always a subset of Backward($k+1$).
+      3. Predictors in Backward($k$) are always a subset of Forward($k+1$).
+      4. Predictors in Best Subset($k$) are always a subset of Best Subset($k+1$).
+
+69. **Regularization Directions — Constraint Budget $s$ vs. Penalty $\lambda$:**
+    State how **(i) Training RSS, (ii) Test MSE, (iii) Variance, and (iv) Squared Bias** behave in each case:
+    - (a) LASSO constraint form ($\min \text{RSS}$ s.t. $\sum |\beta_j| \le s$) as **$s$ increases from $0$**.
+    - (b) Ridge penalty form ($\min \text{RSS} + \lambda \sum \beta_j^2$) as **$\lambda$ increases from $0$**.
+
+70. **Bagging Classification — Majority Vote vs. Average Probability:**
+    Ten bootstrapped classification trees output the following estimates of $P(\text{Class A} \mid X)$:
+    $$0.05,\; 0.10,\; 0.15,\; 0.20,\; 0.54,\; 0.56,\; 0.58,\; 0.60,\; 0.62,\; 0.65$$
+    - (a) What is the predicted class under **majority vote**?
+    - (b) What is the predicted class under **average probability**?
+
+71. **Piecewise Truncated-Power Basis Curve Analysis:**
+    Consider the fitted curve $\hat{Y}(X) = 2 + X - (X - 2)^2 I(X \ge 2)$ over $X \in [-2, 4]$.
+    - (a) Write explicit formulas for $\hat{Y}(X)$ when $X < 2$ and when $X \ge 2$.
+    - (b) Find the $X$-intercept, $Y$-intercept, value at $X = 2$, and vertex of the parabolic segment.
+    - (c) Is $\hat{Y}(X)$ continuous at $X = 2$? Is its first derivative $\hat{Y}'(X)$ continuous at $X = 2$? What about its second derivative $\hat{Y}''(X)$?
+
+72. **Multilayer ReLU Network Expression & Imbalanced Accuracy Trap:**
+    - (a) Write the explicit matrix expression for $f(\mathbf{X})$ and compute the total number of parameters for a 2-hidden-layer ReLU neural network with $p = 5$ inputs, $L_1 = 3$ first-hidden units, $L_2 = 4$ second-hidden units, and $1$ output unit.
+    - (b) On a test set with 2,910 Class-0 points and 90 Class-1 points, a neural network predicts Class 0 for every single observation. Compute its overall **Accuracy** and its Class-1 **Sensitivity (Recall)**, and explain why accuracy alone is misleading.
+
+---
 ---
 
 # Complete Answer Key & Explanations
@@ -425,3 +494,60 @@ A comprehensive set of self-assessment questions spanning foundational theory, v
 **61. Neural Network Parameter Counting:**
 - (a) $(p + 1)K + (K + 1) = (6 + 1)(8) + (8 + 1) = 56 + 9 = \mathbf{65}$ parameters.
 - (b) $(100 + 1)(50) + (50 + 1)(20) + (20 + 1)(5) = 5{,}050 + 1{,}020 + 105 = \mathbf{6{,}175}$ parameters.
+
+---
+
+## Part E: Extended Applied Solutions
+
+**62. Flexible vs. Inflexible Regimes:**
+- (a) **Flexible:** Huge $n$ relative to $p$ controls variance while letting the model capture subtle structure.
+- (b) **Inflexible:** Large $p$ with small $n$ causes flexible models to severely overfit; restrictive models curb variance.
+- (c) **Flexible:** Linear/restrictive models incur severe bias on highly nonlinear relationships.
+- (d) **Inflexible:** Under extreme noise $\sigma^2$, flexible models fit random noise rather than signal.
+
+**63. Interaction Crossover & Magnitude Trap:**
+- (a) $\hat{Y}_{X_3=1} - \hat{Y}_{X_3=0} = 24 - 8 X_1 = 0 \implies X_1^* = \mathbf{3.0}$. Group 0 earns more whenever **$X_1 > 3.0$**.
+- (b) $\hat{Y} = 40 + 15(4.0) + 0.05(100) + 24(1) + 0.02(4.0)(100) - 8(4.0)(1) = 40 + 60 + 5 + 24 + 8 - 32 = \mathbf{105}$ (thousand).
+- (c) **False.** Coefficient magnitude depends on predictor units/scale; statistical evidence must be evaluated via the **p-value / $t$-statistic**, not raw coefficient size.
+
+**64. Inverse Logistic Regression:**
+- (a) $z = -8.0 + 0.10(30) + 1.5(3.0) = -8.0 + 3.0 + 4.5 = -0.5 \implies P(Y=1) = \frac{e^{-0.5}}{1 + e^{-0.5}} \approx \mathbf{0.3775}$ ($37.75\%$).
+- (b) Set log-odds to $0$: $-8.0 + 0.10 X_1 + 1.5(3.0) = 0 \implies 0.10 X_1 = 3.5 \implies X_1 = \mathbf{35}$ hours.
+
+**65. LDA vs. QDA:**
+- (a) **Training set:** QDA (extra flexibility fits training data slightly closer). **Test set:** LDA (matches true linear boundary without QDA's extra variance).
+- (b) **Improves.** Larger $n$ allows more accurate estimation of class-specific covariance matrices, shrinking QDA's variance disadvantage.
+- (c) **False.** Although QDA includes linear boundaries as a special case, estimating more parameters inflates variance and hurts finite-sample test error when the true boundary is linear.
+
+**66. Bootstrap OOB & Inclusion Probabilities:**
+- (a) Each independent draw avoids observation $j$ with probability $1 - 1/n$; avoiding it across all $n$ draws has probability $(1 - 1/n)^n$.
+- (b) $n = 4$: $P(\text{included}) = 1 - (1 - 1/4)^4 = 1 - (3/4)^4 = 1 - 81/256 = 175/256 \approx \mathbf{0.6836}$.
+- (c) As $n \to \infty$: OOB probability $\to e^{-1} \approx \mathbf{0.368}$; inclusion probability $\to 1 - e^{-1} \approx \mathbf{0.632}$.
+
+**67. LOOCV Seed Invariance:**
+- **No, they are identical.** Because LOOCV leaves out each of the $n$ observations deterministically once ($k = n$), there is no random fold assignment for the seed to affect.
+
+**68. Subset Selection Properties:**
+- (a) **Best Subset Selection** (exhaustively evaluates all $\binom{p}{k}$ models of size $k$).
+- (b) **Cannot be determined** without validation/test data (lowest training RSS does not guarantee lowest test MSE).
+- (c) 1. **True**; 2. **True**; 3. **False**; 4. **False** (best subset can swap earlier predictors out when adding a new one).
+
+**69. Regularization Directions ($s$ vs. $\lambda$):**
+- (a) Increasing budget **$s$ from $0$** (increasing flexibility):
+  - Training RSS: **steadily decreases**; Test MSE: **U-shaped**; Variance: **steadily increases**; Squared Bias: **steadily decreases**.
+- (b) Increasing penalty **$\lambda$ from $0$** (decreasing flexibility):
+  - Training RSS: **steadily increases**; Test MSE: **U-shaped**; Variance: **steadily decreases**; Squared Bias: **steadily increases**.
+
+**70. Bagging Majority Vote vs. Average Probability:**
+- (a) **Majority vote:** 6 estimates $> 0.5$ vs. 4 estimates $< 0.5 \implies$ predict **Class A**.
+- (b) **Average probability:** Mean $= \frac{4.05}{10} = \mathbf{0.405} < 0.5 \implies$ predict **Class B**.
+
+**71. Piecewise Truncated-Power Basis Curve:**
+- (a) For $X < 2$: $\hat{Y}(X) = 2 + X$. For $X \ge 2$: $\hat{Y}(X) = 2 + X - (X^2 - 4X + 4) = -X^2 + 5X - 2$.
+- (b) $X$-intercept (on linear part): $(-2, 0)$; $Y$-intercept: $(0, 2)$; knot value at $X = 2$: $\hat{Y}(2) = \mathbf{4}$; parabola opens downward with vertex at $X = \frac{-5}{2(-1)} = \mathbf{2.5}$, where $\hat{Y}(2.5) = \mathbf{4.25}$.
+- (c) **Continuous at $X = 2$:** Yes ($\hat{Y}(2^-) = 4 = \hat{Y}(2^+)$). **1st derivative continuous:** Yes ($\hat{Y}'(2^-) = 1$ and $\hat{Y}'(2^+) = -2(2) + 5 = 1$). **2nd derivative continuous:** No ($\hat{Y}''(2^-) = 0 \neq -2 = \hat{Y}''(2^+)$).
+
+**72. Multilayer ReLU Network & Imbalanced Accuracy Trap:**
+- (a) $f(\mathbf{X}) = \mathbf{W}^{(3)} \cdot \text{ReLU}\!\left(\mathbf{W}^{(2)} \cdot \text{ReLU}\!\left(\mathbf{W}^{(1)}\mathbf{X} + \mathbf{b}^{(1)}\right) + \mathbf{b}^{(2)}\right) + b^{(3)}$, where $\mathbf{W}^{(1)} \in \mathbb{R}^{3\times 5}, \mathbf{b}^{(1)} \in \mathbb{R}^3$, $\mathbf{W}^{(2)} \in \mathbb{R}^{4\times 3}, \mathbf{b}^{(2)} \in \mathbb{R}^4$, $\mathbf{W}^{(3)} \in \mathbb{R}^{1\times 4}, b^{(3)} \in \mathbb{R}$.
+  Total parameters $= (5+1)(3) + (3+1)(4) + (4+1)(1) = 18 + 16 + 5 = \mathbf{39}$.
+- (b) $\text{Accuracy} = \frac{2910}{3000} = \mathbf{97.0\%}$, while Class-1 $\text{Sensitivity} = \frac{0}{90} = \mathbf{0\%}$. High overall accuracy masks complete failure on the minority class whenever classes are heavily imbalanced.

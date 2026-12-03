@@ -31,6 +31,7 @@ A compact mathematical summary of essential statistical and machine learning equ
 | $R_a^2 = 1 - \frac{\text{RSS}/(n - p - 1)}{\text{TSS}/(n - 1)}$ | Adjusted $R^2$; penalizes extra predictors and can decrease when noise features are added. |
 | $\hat{\theta} \pm C \times \text{SE}(\hat{\theta})$ | General interval form (prediction intervals are wider than confidence intervals due to $\varepsilon$). |
 | $Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \beta_3 X_1 X_2 + \varepsilon$ | Interaction model: marginal effect of $X_1$ becomes $(\beta_1 + \beta_3 X_2)$. |
+| $X_1^* = -\frac{\hat{\beta}_{\text{group}}}{\hat{\beta}_{\text{interaction}}}$ | Group crossover point where two interaction lines intersect ($\hat{Y}_{G=1} = \hat{Y}_{G=0}$). |
 | $\bar{h} = \frac{p + 1}{n}$ | Average leverage; observations with $h_i \gg \frac{p+1}{n}$ are high-leverage points. |
 | $\|r_i\| > 3$ | Rule of thumb flagging potential outliers via studentized residuals $r_i$. |
 | $\text{VIF}(\hat{\beta}_j) = \frac{1}{1 - R^2_{X_j \mid X_{-j}}}$ | Collinearity diagnostic ($=1$: none; $>5$: serious; $R^2$ from regressing $X_j$ on all other $X$'s). |
@@ -43,6 +44,7 @@ A compact mathematical summary of essential statistical and machine learning equ
 |---|---|
 | $P(Y = 1 \mid \mathbf{X}) = \frac{e^{\beta_0 + \beta_1 X_1 + \dots + \beta_p X_p}}{1 + e^{\beta_0 + \beta_1 X_1 + \dots + \beta_p X_p}}$ | Logistic regression probability strictly bounded within $(0, 1)$. |
 | $\log\left(\frac{P(Y = 1)}{1 - P(Y = 1)}\right) = \beta_0 + \beta_1 X_1 + \dots + \beta_p X_p$ | Log-odds (logit) transformation, linear in the predictors $\mathbf{X}$. |
+| $P(Y = 1) = 0.5 \iff \beta_0 + \beta_1 X_1 + \dots + \beta_p X_p = 0$ | 50% logistic decision boundary (odds $= 1$, log-odds $= 0$); solve directly for $X_j$. |
 | $\ell(\beta) = \prod_{i:y_i=1} P(y_i = 1) \prod_{i':y_{i'}=0} P(y_{i'} = 0)$ | Likelihood function maximized via MLE to fit logistic regression coefficients. |
 | $P(Y = k \mid X = x) = \frac{\pi_k f_k(x)}{\sum_{l=1}^{K} \pi_l f_l(x)}$ | Bayes' Theorem / Bayes classifier (gold standard; select class with highest posterior). |
 | $f_k(x) = \frac{1}{\sqrt{2\pi}\sigma}\exp\left(-\frac{(x - \mu_k)^2}{2\sigma^2}\right)$ | Class-$k$ Gaussian density in 1D LDA with shared variance $\sigma^2$. |
@@ -64,6 +66,8 @@ A compact mathematical summary of essential statistical and machine learning equ
 | $\text{CV}_{(k)} = \frac{1}{k}\sum_{i=1}^{k} \text{MSE}_i \quad \left(\text{Classification: } \frac{1}{k}\sum_{i=1}^{k} \text{Err}_i\right)$ | $k$-fold CV error averaged over $k$ folds (typically $k = 5$ or $10$). |
 | $\alpha = \frac{\sigma_Y^2 - \sigma_{XY}}{\sigma_X^2 + \sigma_Y^2 - 2\sigma_{XY}}$ | Optimal minimum-variance weight for combining two random variables $\alpha X + (1-\alpha)Y$. |
 | $\text{SE}_B(\hat{\alpha}) = \sqrt{\frac{1}{B - 1}\sum_{r=1}^{B}\left(\hat{\alpha}^{*r} - \bar{\alpha}^*\right)^2}$ | Bootstrap standard error across $B$ resamples of size $n$ drawn **with replacement**. |
+| $P(j \notin \text{boot}) = \left(1 - \frac{1}{n}\right)^n \to e^{-1} \approx 0.368$ | Out-of-bag (OOB) probability that observation $j$ is omitted from a bootstrap sample of size $n$. |
+| $P(j \in \text{boot}) = 1 - \left(1 - \frac{1}{n}\right)^n \to 1 - e^{-1} \approx 0.632$ | Inclusion probability that observation $j$ appears at least once in a bootstrap sample. |
 
 ---
 
@@ -92,7 +96,7 @@ A compact mathematical summary of essential statistical and machine learning equ
 | $y_i = \beta_0 + \beta_1 x_i + \beta_2 x_i^2 + \dots + \beta_d x_i^d + \epsilon_i$ | Polynomial regression of degree $d$ (typically $d \le 4$; center $x_i$ beforehand). |
 | $y_i = \beta_0 + \sum_{k=1}^{K}\beta_k C_k(x_i) + \epsilon_i,\quad C_k(X) = I(c_k \le X < c_{k+1})$ | Step function: piecewise constant fit over $K+1$ intervals. |
 | $y_i = \beta_0 + \sum_{k=1}^{K}\beta_k b_k(x_i) + \epsilon_i$ | General linear basis function expansion. |
-| $h(x, \xi_k) = (x - \xi_k)_+^3 = \max\left((x - \xi_k)^3, 0\right)$ | Truncated power basis function for a cubic spline at knot $\xi_k$. |
+| $h(x, \xi_k) = (x - \xi_k)_+^3 = \max\left((x - \xi_k)^3, 0\right)$ | Truncated power basis function for a cubic spline at knot $\xi_k$ (general degree $q$: $(x - \xi_k)^q I(x \ge \xi_k)$). |
 | $\text{DoF}_{\text{cubic spline}} = 4(K + 1) - 3K = K + 4$ | Degrees of freedom of a cubic spline with $K$ knots (3 continuity constraints per knot). |
 | $\min_{g}\left\{\sum_{i=1}^{n}(y_i - g(x_i))^2 + \lambda \int (g''(t))^2 dt\right\}$ | **Smoothing spline**: fit vs. roughness ($g''$); $\lambda=0$ interpolates, $\lambda\to\infty$ is linear. |
 | $\min_{\beta_0, \beta_1}\sum_{i=1}^{n} K_{i0}(y_i - \beta_0 - \beta_1 x_i)^2$ | **Local linear regression** at $x_0$ weighted by kernel $K_{i0}$ over $s$ nearest points. |
@@ -152,3 +156,4 @@ A compact mathematical summary of essential statistical and machine learning equ
 | $f(X) = \beta_0 + \sum_{k=1}^{K} \beta_k A_k$ | Output layer formed as a linear combination of hidden activations. |
 | $\#\text{Params}_{\text{1-hidden}} = (p + 1)K + (K + 1) = pK + 2K + 1$ | Total weights + biases for 1 hidden layer ($K$ units), $p$ inputs, 1 output. |
 | $\#\text{Params}_{\text{MLP}} = \sum_{l=1}^{H+1} (L_{l-1} + 1) \cdot L_l$ | General multilayer network parameter count (counting $+1$ bias per feeding layer). |
+| $f(\mathbf{X}) = \mathbf{W}^{(3)} g\!\left(\mathbf{W}^{(2)} g\!\left(\mathbf{W}^{(1)}\mathbf{X} + \mathbf{b}^{(1)}\right) + \mathbf{b}^{(2)}\right) + b^{(3)}$ | Explicit matrix expression for a 2-hidden-layer feedforward network with activation $g$. |
