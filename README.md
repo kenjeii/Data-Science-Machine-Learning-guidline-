@@ -1,1 +1,25 @@
-# Data-Science-Machine-Learning-guidline-
+# Data Science & Machine Learning Guidelines
+
+An open-source, self-contained reference covering core statistical and machine learning concepts, mathematical formulations, visual diagnostics, and conceptual practice exercises.
+
+## Repository Contents
+
+| File | Description |
+|---|---|
+| [01_Core_Concepts.md](./01_Core_Concepts.md) | Comprehensive conceptual overview from statistical learning foundations to deep learning, including bias–variance tradeoffs, model diagnostics, regularization, splines, trees/ensembles, SVMs, PCA/PCR, and neural networks. |
+| [02_Formula_Reference.md](./02_Formula_Reference.md) | Compact mathematical reference pairing every essential equation with a concise one-line explanation. |
+| [03_Visual_Guide.md](./03_Visual_Guide.md) | Visual diagnostic and plot recognition guide covering 21 key curves, geometric intuitions, residual patterns, decision boundaries, and architecture diagrams. |
+| [04_Practice_Questions.md](./04_Practice_Questions.md) | Self-assessment exercises (True/False, Multiple Choice, Sketching Prompts, and Worked Calculations) with a complete answer key and explanations. |
+
+## Core Areas Covered
+
+1. **Statistical Learning Foundations** — Supervised vs. unsupervised learning, regression vs. classification, prediction vs. inference, parametric vs. non-parametric methods, and the bias–variance tradeoff.
+2. **Linear Regression & Diagnostics** — OLS estimation, hypothesis testing ($t$-test, $F$-test), $R^2$ vs. Adjusted $R^2$, categorical encoding, interaction terms, and residual/collinearity diagnostics.
+3. **Classification** — Logistic regression, Bayes classifier, LDA, QDA, Naïve Bayes, KNN, confusion matrix metrics, threshold tradeoffs, and ROC/AUC.
+4. **Resampling Methods** — Validation set approach, Leave-One-Out Cross-Validation (LOOCV), $k$-fold cross-validation, and the Bootstrap.
+5. **Model Selection & Regularization** — Subset selection, stepwise selection, $C_p$/AIC/BIC, Ridge ($L_2$), LASSO ($L_1$), Group Lasso, Elastic Net, and Fused Lasso.
+6. **Nonlinear Modeling** — Polynomial regression, step functions, basis expansions, cubic & natural splines, smoothing splines, local regression, and GAMs.
+7. **Tree-Based Methods & Ensembles** — Regression & classification trees, Gini index, cross-entropy, cost-complexity pruning, Bagging, Random Forests, and Boosting (including AdaBoost).
+8. **Support Vector Machines** — Maximal margin classifiers, soft-margin support vector classifiers, slack variables, and kernel methods (linear, polynomial, RBF).
+9. **Dimensionality Reduction** — Principal Components Analysis (PCA), Proportion of Variance Explained (PVE), scree plots, and Principal Components Regression (PCR).
+10. **Deep Learning** — Single-layer & multilayer perceptrons, activation functions, parameter counting, regularization & dropout, CNNs, RNNs/LSTMs, and model selection guidelines.
