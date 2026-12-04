@@ -11,6 +11,7 @@ An open-source, self-contained reference covering core statistical and machine l
 | [03_Visual_Guide.md](./03_Visual_Guide.md) | Visual diagnostic and plot recognition guide covering 21 key curves, geometric intuitions, residual patterns, decision boundaries, and architecture diagrams. |
 | [04_Practice_Questions.md](./04_Practice_Questions.md) | Self-assessment exercises (True/False, Multiple Choice, Sketching Prompts, Worked Calculations, and Extended Applied Traps) with a complete answer key and explanations. |
 | [05_Applied_Exercises_and_Case_Studies.md](./05_Applied_Exercises_and_Case_Studies.md) | Applied derivations and modeling patterns covering data regimes, interaction crossovers, inverse logistic boundaries, bootstrap OOB probabilities, nested subset rules, budget $s$ vs. penalty $\lambda$, bagging aggregation, piecewise basis sketching, and practical scaling/imbalance pitfalls. |
+| [06_A4_Cheatsheet_Printable.html](./06_A4_Cheatsheet_Printable.html) ([PDF](./06_A4_Cheatsheet_Printable.pdf)) | Ready-to-print condensed 2-page (1 double-sided A4 landscape, 3-column) formula, logic-trick, and mini-diagram cheat sheet. |
 
 ## Core Areas Covered
 

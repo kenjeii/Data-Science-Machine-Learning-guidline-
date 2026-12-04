@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Machine Learning Condensed A4 Formula &amp; Logic Cheat Sheet</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false
+  });"></script>
+<style>
+  @page {
+    size: A4 landscape;
+    margin: 4.5mm;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    font-size: 7.3pt;
+    line-height: 1.24;
+    color: #111827;
+    background: #e5e7eb;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 288mm;
+    height: 201mm;
+    background: #ffffff;
+    margin: 6mm auto;
+    padding: 1.5mm 2mm;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2.8mm;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  @media print {
+    body { background: #ffffff; }
+    .page {
+      margin: 0;
+      padding: 0;
+      width: 288mm;
+      height: 200mm;
+      box-shadow: none;
+    }
+    .no-print { display: none !important; }
+  }
+  .no-print {
+    max-width: 288mm;
+    margin: 4mm auto 0;
+    padding: 6px 12px;
+    background: #1e293b;
+    color: #f8fafc;
+    font-size: 9pt;
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .no-print button {
+    background: #3b82f6;
+    color: #fff;
+    border: none;
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: 2.2mm;
+    min-width: 0;
+  }
+  .card {
+    border: 0.65pt solid #cbd5e1;
+    border-radius: 3px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .card-hdr {
+    font-size: 7.8pt;
+    font-weight: 700;
+    padding: 1.8px 5px;
+    color: #fff;
+    letter-spacing: 0.15px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .c-blue   { background: #1d4ed8; }
+  .c-indigo { background: #4338ca; }
+  .c-teal   { background: #0f766e; }
+  .c-green  { background: #15803d; }
+  .c-purple { background: #7e22ce; }
+  .c-amber  { background: #b45309; }
+  .c-orange { background: #c2410c; }
+  .c-rose   { background: #be123c; }
+  .c-slate  { background: #334155; }
+
+  .card-body {
+    padding: 2.8px 4.5px 3.2px;
+  }
+  ul {
+    padding-left: 10px;
+    margin: 1px 0;
+  }
+  li {
+    margin-bottom: 1.2px;
+  }
+  code {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 6.6pt;
+    background: #f1f5f9;
+    padding: 0 2px;
+    border-radius: 2px;
+    color: #0f172a;
+  }
+  .fbox {
+    background: #f8fafc;
+    border-left: 2pt solid #3b82f6;
+    padding: 1.8px 4px;
+    margin: 1.8px 0;
+  }
+  .trick {
+    background: #fef2f2;
+    border-left: 2pt solid #dc2626;
+    padding: 1.8px 4px;
+    margin: 1.8px 0;
+  }
+  .trick b, .trap {
+    color: #991b1b;
+  }
+  .logic {
+    background: #f0fdf4;
+    border-left: 2pt solid #16a34a;
+    padding: 1.8px 4px;
+    margin: 1.8px 0;
+  }
+  .logic b { color: #166534; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 6.6pt;
+    margin: 1.6px 0;
+    line-height: 1.18;
+  }
+  th, td {
+    border: 0.45pt solid #cbd5e1;
+    padding: 1.3px 2.8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #f1f5f9;
+    font-weight: 700;
+  }
+  .sub {
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 2px;
+    font-size: 7.2pt;
+    border-bottom: 0.45pt dotted #cbd5e1;
+  }
+  .svg-row {
+    display: flex;
+    gap: 2mm;
+    align-items: center;
+    margin: 1.6px 0;
+  }
+  .svg-box {
+    flex: 1;
+    text-align: center;
+    border: 0.45pt solid #e2e8f0;
+    border-radius: 2px;
+    padding: 1.5px;
+    background: #fafafa;
+  }
+  .katex { font-size: 0.98em !important; }
+  .katex-display { margin: 1.5px 0 !important; }
+  .tag-t { color: #15803d; font-weight: 700; }
+  .tag-f { color: #dc2626; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="no-print">
+  <span><b>Print Settings:</b> Paper = <b>A4</b> &bull; Orientation = <b>Landscape</b> &bull; Margins = <b>None / Minimum</b> &bull; Enable <b>Background graphics</b> &bull; Double-sided (Flip on short edge)</span>
+  <button onclick="window.print()">Print / Save as 2-Page PDF</button>
+</div>
+
+<!-- ======================= PAGE 1 (FRONT) ======================= -->
+<div class="page">
+
+  <!-- PAGE 1 - COL 1 -->
+  <div class="col">
+    <div class="card">
+      <div class="card-hdr c-blue"><span>1. Foundations &amp; Bias&ndash;Variance Tradeoff</span><span>FRONT</span></div>
+      <div class="card-body">
+        <div class="fbox">
+          $Y = f(\mathbf{X}) + \varepsilon,\; E(\varepsilon)=0 \quad|\quad \text{MSE}_{\text{tr}} = \frac{1}{n}\sum(y_i - \hat{f}(x_i))^2$<br>
+          $\text{Test MSE} = \text{Bias}^2 + \text{Variance} + \text{Var}(\varepsilon)$ &nbsp; ($\text{Var}(\varepsilon)$ = irreducible floor)
+        </div>
+        <div class="svg-row">
+          <div class="svg-box">
+            <svg viewBox="0 0 210 70" width="100%" height="56">
+              <line x1="16" y1="58" x2="202" y2="58" stroke="#334155" stroke-width="1"/>
+              <line x1="16" y1="6" x2="16" y2="58" stroke="#334155" stroke-width="1"/>
+              <line x1="16" y1="40" x2="200" y2="40" stroke="#64748b" stroke-width="0.8" stroke-dasharray="3,2"/>
+              <text x="166" y="38" font-size="7" fill="#475569">Var(&epsilon;)</text>
+              <!-- Bias^2 -->
+              <path d="M20,16 Q60,44 196,55" fill="none" stroke="#2563eb" stroke-width="1.3"/>
+              <text x="26" y="34" font-size="7" font-weight="700" fill="#1d4ed8">Bias&sup2;</text>
+              <!-- Variance -->
+              <path d="M20,56 Q135,54 196,12" fill="none" stroke="#ea580c" stroke-width="1.3"/>
+              <text x="160" y="21" font-size="7" font-weight="700" fill="#c2410c">Var</text>
+              <!-- Train MSE -->
+              <path d="M20,24 Q90,46 196,52" fill="none" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="2.5,1.5"/>
+              <text x="115" y="51" font-size="6.8" fill="#15803d">Train MSE</text>
+              <!-- Test MSE (U) -->
+              <path d="M20,10 Q100,48 196,9" fill="none" stroke="#dc2626" stroke-width="1.7"/>
+              <text x="80" y="22" font-size="7.5" font-weight="700" fill="#dc2626">Test MSE (U)</text>
+              <text x="86" y="67" font-size="7" fill="#334155">Flexibility &rarr;</text>
+            </svg>
+          </div>
+        </div>
+        <table>
+          <tr><th>Data Regime</th><th>Better</th><th>Logic</th></tr>
+          <tr><td>Huge $n$, small $p$</td><td><b>Flexible</b></td><td>Ample data keeps var low; learns nuance</td></tr>
+          <tr><td>Huge $p$, small $n$</td><td><b>Inflexible</b></td><td>Prevents severe overfitting / high var</td></tr>
+          <tr><td>Highly nonlinear $f$</td><td><b>Flexible</b></td><td>Avoids massive approximation bias</td></tr>
+          <tr><td>Huge $\sigma^2 = \text{Var}(\varepsilon)$</td><td><b>Inflexible</b></td><td>Flexible models chase random noise</td></tr>
+        </table>
+        <div class="logic">
+          <b>Logic:</b> Pick method by <b>$Y$ type</b> (quant=Reg, qual=Classif); $X$ type less critical if coded. <b>Prediction</b>=black box (min Test MSE); <b>Inference</b>=exact form (simple model). <b>Param</b>=assume shape (needs less $n$, bias risk); <b>Non-param</b>=no shape (needs huge $n$). <b>Lowest Train MSE $\neq$ lowest Test MSE!</b>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr c-indigo"><span>2. Linear Regression &amp; Model Diagnostics</span></div>
+      <div class="card-body">
+        <div class="fbox">
+          $Y = \beta_0 + \sum_{j=1}^p \beta_j X_j + \varepsilon,\;\; \text{RSS} = \sum(y_i - \hat{y}_i)^2,\;\; \text{TSS} = \sum(y_i - \bar{y})^2$<br>
+          $\text{SE}(\hat{\beta}_0)^2 = \sigma^2\!\left[\frac{1}{n}+\frac{\bar{x}^2}{\sum(x_i-\bar{x})^2}\right],\;\; \text{SE}(\hat{\beta}_1)^2 = \frac{\sigma^2}{\sum(x_i-\bar{x})^2}$<br>
+          $t = \frac{\hat{\beta}_j}{\text{SE}(\hat{\beta}_j)} \sim t(n-p-1) \quad|\quad F = \frac{(\text{TSS}-\text{RSS})/p}{\text{RSS}/(n-p-1)}$<br>
+          $\text{RSE} = \sqrt{\frac{\text{RSS}}{n-p-1}} \;\;(\text{Simple: } n-2) \quad|\quad R^2 = 1 - \frac{\text{RSS}}{\text{TSS}}$<br>
+          $R_a^2 = 1 - \frac{\text{RSS}/(n-p-1)}{\text{TSS}/(n-1)} = 1 - \frac{\text{RSS}}{\text{TSS}}\frac{n-1}{n-p-1}$
+        </div>
+        <ul>
+          <li><b>Intervals ($\hat{\theta} \pm C\cdot\text{SE}$):</b> <b>Prediction Int. is ALWAYS wider</b> than Confidence Int. (includes irreducible $\varepsilon$).</li>
+          <li><b>Qualitative $X$:</b> $k$ levels $\implies$ <b>$k-1$ dummies</b> (omitted = baseline $\beta_0$).</li>
+          <li><b>Interaction:</b> $\hat{Y} = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \beta_3 G + \beta_4 X_1 X_2 + \beta_5 X_1 G$
+            <br>&rarr; No interaction = <b>parallel lines</b>; with interaction = <b>different slopes</b>.
+            <br>&rarr; <b>Crossover point:</b> $\hat{Y}_{G=1} - \hat{Y}_{G=0} = \beta_3 + \beta_5 X_1 = 0 \implies X_1^* = -\beta_3/\beta_5$.</li>
+        </ul>
+        <div class="trick">
+          <b>Tricks:</b> (1) Adding junk predictor: $R^2$ <b>never $\downarrow$</b>, but $R_a^2$ <b>can $\downarrow$</b>. (2) Tiny $|\hat{\beta}_j|$ (e.g. $0.01$) <b>$\neq$ insignificant</b> (depends on $X$ scale; check <b>p-value</b>!). (3) Simple LR sig. + Multiple LR insig. $\implies$ <b>proxy confounding</b> via correlated predictor. (4) <b>Regularization is NOT a diagnostic!</b>
+        </div>
+        <table>
+          <tr><th>Diagnostic Issue</th><th>Plot / Metric</th><th>Remedy</th></tr>
+          <tr><td><b>1. Non-linearity</b></td><td>Curve in $e_i$ vs $\hat{y}_i$</td><td>Transform <b>$X$</b> ($X^2, \log X, \sqrt{X}$)</td></tr>
+          <tr><td><b>2. Heteroscedast.</b></td><td>Funnel in $e_i$ vs $\hat{y}_i$</td><td>Transform <b>$Y$</b> ($\log Y, \sqrt{Y}$) or WLS</td></tr>
+          <tr><td><b>3. Outliers</b> (bad $y$)</td><td>Studentized $|r_i| &gt; 3$</td><td>Drop ONLY if recording error</td></tr>
+          <tr><td><b>4. High Leverage</b> ($x$)</td><td>$h_i \gg \bar{h} = \frac{p+1}{n}$</td><td>Inspect / restrict $X$ range</td></tr>
+          <tr><td><b>5. Collinearity</b></td><td>$\text{VIF}_j = \frac{1}{1-R^2_{X_j|X_{-j}}} &gt; 5$</td><td>Drop/combine (inflates SE $\to$ hides $t$)</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 1 - COL 2 -->
+  <div class="col">
+    <div class="card">
+      <div class="card-hdr c-teal"><span>3. Classification, Discriminants &amp; ROC/AUC</span></div>
+      <div class="card-body">
+        <div class="sub">Logistic Regression (Binary &amp; Multinomial)</div>
+        <div class="fbox">
+          $P(Y=1|\mathbf{X}) = \frac{e^{\eta}}{1+e^{\eta}},\;\; \log\!\left(\frac{P}{1-P}\right) = \eta = \beta_0 + \sum_{j=1}^p \beta_j X_j$<br>
+          <b>MLE:</b> $\ell(\beta) = \prod_{y_i=1} P_i \prod_{y_{i'}=0}(1-P_{i'})$ &nbsp;|&nbsp; Uses <b>$z$-test</b> (not $t$-test)
+        </div>
+        <div class="trick">
+          <b>Logic Tricks:</b> (1) $\beta_1$ is change in <b>log-odds</b>, NOT constant change in $P(Y=1)$; sign gives monotonicity. (2) <b>Inverse 50% Problem:</b> $P=0.5 \iff \text{odds}=1 \iff \eta=0 \implies x_1 = \frac{-\beta_0 - \beta_2 x_2}{\beta_1}$. (3) Both Logistic (via <b>Multinomial</b>) &amp; LDA handle $K\ge 2$ classes! (4) Confounding can flip $\hat{\beta}$ sign between single &amp; multiple logistic!
+        </div>
+
+        <div class="sub">Bayes Classifier, LDA, QDA, Na&iuml;ve Bayes &amp; KNN</div>
+        <div class="fbox">
+          <b>Bayes (Gold Std):</b> $P(Y=k|x) = \frac{\pi_k f_k(x)}{\sum_{l=1}^K \pi_l f_l(x)}$ (assign max posterior)<br>
+          <b>1D LDA ($X|k \sim N(\mu_k,\sigma^2)$):</b> $\delta_k(x) = x\frac{\mu_k}{\sigma^2} - \frac{\mu_k^2}{2\sigma^2} + \log\pi_k$<br>
+          $\hat{\pi}_k = \frac{n_k}{n},\;\; \hat{\mu}_k = \frac{1}{n_k}\sum_{y_i=k}x_i,\;\; \hat{\sigma}^2 = \frac{1}{n-K}\sum_k\sum_{y_i=k}(x_i-\hat{\mu}_k)^2$<br>
+          <b>Binary Equal-Prior Boundary:</b> $x_0 = \frac{\mu_1+\mu_2}{2}$ &nbsp;|&nbsp; <b>NB:</b> $f_k(x) = \prod_{j=1}^p f_{kj}(x_j)$
+        </div>
+        <table>
+          <tr><th>Method</th><th>Assumptions</th><th>Boundary</th><th>Wins When</th></tr>
+          <tr><td><b>Logistic</b></td><td>None on $X$</td><td>Linear</td><td>Non-normal $X$; linear sep</td></tr>
+          <tr><td><b>LDA</b></td><td>Normal, <b>shared $\Sigma$</b></td><td>Linear</td><td>Normal $X$, small $n$, $\Sigma_k \approx \Sigma$</td></tr>
+          <tr><td><b>QDA</b></td><td>Normal, <b>own $\Sigma_k$</b></td><td>Quadratic</td><td>$\Sigma_k$ differ, large $n$</td></tr>
+          <tr><td><b>Na&iuml;ve Bayes</b></td><td>$X_j$ indep. within $k$</td><td>Linear/Flex</td><td>Small $n$, large $p$ (low var)</td></tr>
+          <tr><td><b>KNN</b></td><td>Non-parametric</td><td>Arbitrary</td><td>Highly nonlinear, huge $n$, small $p$</td></tr>
+        </table>
+        <div class="logic">
+          <b>LDA vs. QDA Inference Logic:</b> If true Bayes boundary is <b>linear</b>: QDA may beat LDA on <b>training</b> (more flexible), but <b>LDA beats QDA on test</b> (QDA overfits extra $\Sigma_k$ params!). As $n \to \infty$, QDA improves relative to LDA. QDA beats Na&iuml;ve Bayes when feature interactions matter.<br>
+          <b>KNN Logic:</b> Flexibility $\propto 1/K$. $K=1 \implies 0$ train error, jagged islands, overfits; large $K \implies$ smooth/linear, high bias. <b>Always check x-axis: $K$ vs. $1/K$!</b>
+        </div>
+
+        <div class="sub">Confusion Matrix, Thresholds &amp; ROC / AUC</div>
+        <div class="fbox">
+          $\text{Acc} = \frac{TP+TN}{P+N},\;\; \text{Err} = \frac{FP+FN}{P+N},\;\; \text{Sens (TPR)} = \frac{TP}{P},\;\; \text{Spec} = \frac{TN}{N} = 1-\text{FPR}$
+        </div>
+        <div class="svg-row">
+          <div style="flex:1.4; font-size:6.8pt;">
+            <b>Threshold $\downarrow$</b> ($0.5 \to 0.2$): predicts more $+ \implies$ <b>Sens $\uparrow$</b>, <b>Spec $\downarrow$</b> (FPR $\uparrow$). <b>AUC is threshold-invariant!</b><br>
+            <span class="trap"><b>Imbalance Trap:</b></span> With 97% Neg, predicting all Neg gives 97% Acc but <b>0% Recall/Sens</b>! Always inspect confusion matrix.
+          </div>
+          <div class="svg-box" style="flex:0.85;">
+            <svg viewBox="0 0 88 60" width="100%" height="50">
+              <line x1="15" y1="49" x2="82" y2="49" stroke="#334155" stroke-width="0.9"/>
+              <line x1="15" y1="6" x2="15" y2="49" stroke="#334155" stroke-width="0.9"/>
+              <line x1="15" y1="49" x2="79" y2="8" stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="2.5,2"/>
+              <path d="M15,49 Q17,12 79,8" fill="none" stroke="#0f766e" stroke-width="1.6"/>
+              <circle cx="15" cy="8" r="2.2" fill="#dc2626"/>
+              <text x="19" y="11" font-size="6" font-weight="700" fill="#dc2626">Ideal(0,1)</text>
+              <text x="43" y="35" font-size="6" fill="#64748b">AUC=.5</text>
+              <text x="31" y="58" font-size="6" fill="#334155">1&minus;Spec (FPR)</text>
+              <text x="2" y="31" font-size="6" fill="#334155" transform="rotate(-90 7,31)">Sens</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr c-slate"><span>Diagnostic &amp; Interaction Visual Patterns</span></div>
+      <div class="card-body">
+        <div class="svg-row">
+          <div class="svg-box">
+            <svg viewBox="0 0 86 46" width="100%" height="36">
+              <line x1="6" y1="23" x2="80" y2="23" stroke="#94a3b8" stroke-width="0.7" stroke-dasharray="2,1.5"/>
+              <path d="M10,12 Q43,40 76,12" fill="none" stroke="#dc2626" stroke-width="1.2"/>
+              <circle cx="14" cy="15" r="1.4" fill="#1d4ed8"/><circle cx="28" cy="24" r="1.4" fill="#1d4ed8"/>
+              <circle cx="43" cy="28" r="1.4" fill="#1d4ed8"/><circle cx="58" cy="24" r="1.4" fill="#1d4ed8"/>
+              <circle cx="72" cy="14" r="1.4" fill="#1d4ed8"/>
+              <text x="11" y="43" font-size="6" font-weight="700" fill="#1e293b">Curve &rarr; Xfn</text>
+            </svg>
+          </div>
+          <div class="svg-box">
+            <svg viewBox="0 0 86 46" width="100%" height="36">
+              <line x1="6" y1="23" x2="80" y2="23" stroke="#94a3b8" stroke-width="0.7" stroke-dasharray="2,1.5"/>
+              <line x1="10" y1="21" x2="78" y2="6" stroke="#dc2626" stroke-width="0.8" stroke-dasharray="2,1.5"/>
+              <line x1="10" y1="25" x2="78" y2="39" stroke="#dc2626" stroke-width="0.8" stroke-dasharray="2,1.5"/>
+              <circle cx="15" cy="23" r="1.3" fill="#0f766e"/><circle cx="32" cy="19" r="1.3" fill="#0f766e"/>
+              <circle cx="35" cy="27" r="1.3" fill="#0f766e"/><circle cx="55" cy="13" r="1.3" fill="#0f766e"/>
+              <circle cx="58" cy="33" r="1.3" fill="#0f766e"/><circle cx="72" cy="9" r="1.3" fill="#0f766e"/>
+              <circle cx="73" cy="36" r="1.3" fill="#0f766e"/>
+              <text x="10" y="43" font-size="6" font-weight="700" fill="#1e293b">Funnel &rarr; Yfn</text>
+            </svg>
+          </div>
+          <div class="svg-box">
+            <svg viewBox="0 0 86 46" width="100%" height="36">
+              <line x1="8" y1="36" x2="40" y2="12" stroke="#2563eb" stroke-width="1.2"/>
+              <line x1="8" y1="28" x2="40" y2="4" stroke="#ea580c" stroke-width="1.2"/>
+              <line x1="48" y1="35" x2="80" y2="6" stroke="#2563eb" stroke-width="1.2"/>
+              <line x1="48" y1="22" x2="80" y2="18" stroke="#ea580c" stroke-width="1.2"/>
+              <text x="7" y="44" font-size="5.6" fill="#334155">No Inter.</text>
+              <text x="48" y="44" font-size="5.6" font-weight="700" fill="#dc2626">Interact.</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 1 - COL 3 -->
+  <div class="col">
+    <div class="card">
+      <div class="card-hdr c-green"><span>4. Resampling: Cross-Validation &amp; Bootstrap</span></div>
+      <div class="card-body">
+        <div class="fbox">
+          $\text{CV}_{(n)} = \frac{1}{n}\sum_{i=1}^n \text{MSE}_i \quad|\quad \text{CV}_{(k)} = \frac{1}{k}\sum_{i=1}^k \text{MSE}_i \;\;(\text{Classif: } \text{Err}_i)$<br>
+          <b>LOOCV 1-Fit Shortcut:</b> $\text{CV}_{(n)} = \frac{1}{n}\sum_{i=1}^n \left(\frac{y_i - \hat{y}_i}{1 - h_i}\right)^2$ <span class="trap"><b>(OLS linear/poly ONLY!)</b></span>
+        </div>
+        <ul>
+          <li><b>Validation Set:</b> High split variance; overestimates test error (less train data).</li>
+          <li><b>LOOCV ($k=n$):</b> Low bias ($n-1$ train), <b>deterministic (changing random seed gives IDENTICAL error!)</b>, expensive ($n$ fits).</li>
+          <li><b>$k$-Fold ($k=5, 10$):</b> Best speed &amp; bias&ndash;variance balance. Model selection (min location) is accurate even if vertical CV height shifts slightly.</li>
+        </ul>
+        <div class="sub">Bootstrap (Sampling WITH Replacement!)</div>
+        <div class="fbox">
+          $\text{SE}_B(\hat{\alpha}) = \sqrt{\frac{1}{B-1}\sum_{r=1}^B(\hat{\alpha}^{*r}-\bar{\alpha}^*)^2} \quad|\quad \alpha_{\min\text{Var}} = \frac{\sigma_Y^2-\sigma_{XY}}{\sigma_X^2+\sigma_Y^2-2\sigma_{XY}}$<br>
+          <b>OOB Prob:</b> $P(j \notin \text{boot}) = \left(1 - \frac{1}{n}\right)^n \xrightarrow{n\to\infty} e^{-1} \approx \mathbf{0.368}$<br>
+          <b>Inclusion:</b> $P(j \in \text{boot}) = 1 - \left(1 - \frac{1}{n}\right)^n \xrightarrow{n\to\infty} 1 - e^{-1} \approx \mathbf{0.632}$
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr c-purple"><span>5. Model Selection &amp; Regularization (Ridge / LASSO)</span></div>
+      <div class="card-body">
+        <div class="fbox">
+          $\#\text{Best Subset}=2^p \;\;|\;\; \#\text{Stepwise}=1+\frac{p(p+1)}{2}$<br>
+          $C_p = \frac{1}{n}(\text{RSS}+2d\hat{\sigma}^2),\;\; \text{AIC} = \frac{1}{n\hat{\sigma}^2}(\text{RSS}+2d\hat{\sigma}^2),\;\; \text{BIC} = \frac{1}{n}(\text{RSS}+\log(n)d\hat{\sigma}^2)$
+        </div>
+        <div class="logic">
+          <b>Subset Logic Tricks:</b> (1) <b>Backward needs $n &gt; p$</b>; <b>Forward works when $n &lt; p$</b>. (2) For fixed $k$, <b>Best Subset</b> always has lowest <b>train RSS</b>; lowest <b>test MSE</b> is undetermined! (3) <b>Nested T/F:</b> $\text{Fwd}(k)\subseteq\text{Fwd}(k+1)$ (<span class="tag-t">T</span>), $\text{Bwd}(k)\subseteq\text{Bwd}(k+1)$ (<span class="tag-t">T</span>), <b>$\text{Best}(k)\subseteq\text{Best}(k+1)$ (<span class="tag-f">F!</span>)</b>, Cross (<span class="tag-f">F</span>). (4) <b>BIC</b> ($\log n &gt; 2$ for $n&gt;7$) picks <b>smaller</b> models than AIC/$C_p$.
+        </div>
+
+        <div class="sub">Shrinkage (Center $\mathbf{X}$; NEVER penalize $\beta_0$; works when $n &lt; p$)</div>
+        <div class="fbox">
+          <b>Ridge ($L_2$):</b> $\min\text{RSS}+\lambda\sum\beta_j^2 \iff \sum\beta_j^2 \le s$ &nbsp; ($\hat{\beta}=(\mathbf{X}^T\mathbf{X}+\lambda\mathbf{I})^{-1}\mathbf{X}^T\mathbf{y}$)<br>
+          <b>LASSO ($L_1$):</b> $\min\text{RSS}+\lambda\sum|\beta_j| \iff \sum|\beta_j| \le s$ &nbsp; (sets exact 0s!)<br>
+          <b>Orthonormal ($\mathbf{X}=\mathbf{I}_p$):</b> $\hat{\beta}_j^{\text{OLS}}=y_j,\;\; \hat{\beta}_j^{\text{ridge}}=\frac{y_j}{1+\lambda},\;\; \hat{\beta}_j^{\text{lasso}}=\text{sign}(y_j)(|y_j|-\frac{\lambda}{2})_+$<br>
+          <b>Grp:</b> $+\lambda\sum\|\vec{\beta}_j\|_2$ | <b>ENet:</b> $+\lambda_1\|\beta\|_1+\lambda_2\|\beta\|_2^2$ | <b>Fused:</b> $+\lambda\sum|\beta_j-\beta_{j-1}|$
+        </div>
+        <div class="svg-row">
+          <div style="flex:1.38;">
+            <table>
+              <tr><th>Metric</th><th>Budget $s \uparrow$ (from 0)</th><th>Penalty $\lambda \uparrow$ (from 0)</th></tr>
+              <tr><td><b>Train RSS</b></td><td>Steadily $\downarrow$</td><td>Steadily $\uparrow$</td></tr>
+              <tr><td><b>Test MSE</b></td><td><b>U-shaped</b></td><td><b>U-shaped</b></td></tr>
+              <tr><td><b>Variance</b></td><td>Steadily $\uparrow$</td><td>Steadily $\downarrow$</td></tr>
+              <tr><td><b>Bias$^2$</b></td><td>Steadily $\downarrow$</td><td>Steadily $\uparrow$</td></tr>
+            </table>
+            <div style="font-size:6.6pt; margin-top:1.5px;">
+              <b>Why beat OLS?</b> Less flexible; wins when $\Delta\text{Bias}^2 &lt; |\Delta\text{Var}|$. <b>Ridge</b> wins on dense effects; <b>LASSO</b> wins on sparse effects!
+            </div>
+          </div>
+          <div class="svg-box" style="flex:0.88;">
+            <svg viewBox="0 0 94 68" width="100%" height="58">
+              <!-- LASSO diamond -->
+              <line x1="4" y1="38" x2="44" y2="38" stroke="#94a3b8" stroke-width="0.6"/>
+              <line x1="24" y1="8" x2="24" y2="58" stroke="#94a3b8" stroke-width="0.6"/>
+              <polygon points="24,22 38,38 24,54 10,38" fill="#dbeafe" stroke="#2563eb" stroke-width="1.1"/>
+              <ellipse cx="34" cy="15" rx="11" ry="6.5" transform="rotate(-25 34 15)" fill="none" stroke="#dc2626" stroke-width="0.9"/>
+              <circle cx="24" cy="22" r="2" fill="#dc2626"/>
+              <text x="5" y="65" font-size="6" font-weight="700" fill="#1d4ed8">LASSO(&beta;1=0)</text>
+              <!-- Ridge circle -->
+              <line x1="49" y1="38" x2="90" y2="38" stroke="#94a3b8" stroke-width="0.6"/>
+              <line x1="69" y1="8" x2="69" y2="58" stroke="#94a3b8" stroke-width="0.6"/>
+              <circle cx="69" cy="38" r="14" fill="#dbeafe" stroke="#2563eb" stroke-width="1.1"/>
+              <ellipse cx="79" cy="15" rx="11" ry="6.5" transform="rotate(-25 79 15)" fill="none" stroke="#dc2626" stroke-width="0.9"/>
+              <circle cx="73" cy="24.5" r="2" fill="#dc2626"/>
+              <text x="54" y="65" font-size="6" font-weight="700" fill="#1d4ed8">Ridge(&beta;&ne;0)</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ======================= PAGE 2 (BACK) ======================= -->
+<div class="page">
+
+  <!-- PAGE 2 - COL 1 -->
+  <div class="col">
+    <div class="card">
+      <div class="card-hdr c-amber"><span>6. Nonlinear Modeling: Splines, Local Reg &amp; GAM</span><span>BACK</span></div>
+      <div class="card-body">
+        <div class="fbox">
+          <b>Poly:</b> $y_i = \beta_0 + \sum_{k=1}^d \beta_k x_i^k + \epsilon_i$ ($d \le 4$; center $x$) | <b>Step:</b> $\beta_0 + \sum \beta_k I(c_k \le x_i &lt; c_{k+1})$<br>
+          <b>Basis:</b> $y_i = \beta_0 + \sum_{k=1}^K \beta_k b_k(x_i) + \epsilon_i$ &nbsp;|&nbsp; <b>Trunc. Power:</b> $(x - \xi_k)_+^q = (x-\xi_k)^q I(x \ge \xi_k)$<br>
+          <b>Cubic Spline ($K$ knots):</b> Cont. $f, f', f''$ at knots $\implies \mathbf{\text{DoF} = 4(K+1) - 3K = K + 4}$<br>
+          <b>Smoothing Spline:</b> $\min_g \sum_{i=1}^n (y_i - g(x_i))^2 + \lambda \int (g''(t))^2 dt$<br>
+          <b>Local Linear Reg:</b> $\min_{\beta_0,\beta_1}\sum K_{i0}(y_i - \beta_0 - \beta_1 x_i)^2$ ($s$ nearest pts)<br>
+          <b>GAM:</b> $y_i = \beta_0 + f_1(x_{i1}) + \dots + f_p(x_{ip}) + \epsilon_i$
+        </div>
+        <div class="trick">
+          <b>High-Yield Nonlinear Tricks:</b><br>
+          &bull; <b>Natural Cubic Spline:</b> Linear beyond boundary knots $\implies$ <b>lower boundary variance</b> (avoids wild tail swings of high-degree polynomials).<br>
+          &bull; <b>Smoothing Spline $\lambda$ Extremes:</b> Minimizer is a <i>shrunken natural cubic spline</i> with knots at all unique $x_1,\dots,x_n$. <b>$\lambda=0 \implies$ interpolates</b> every training point (overfits); <b>$\lambda \to \infty \implies$ simple linear regression</b> ($g''=0$)!<br>
+          &bull; <b>Local Reg Span $s$:</b> Smaller $s \implies$ more local/wiggly (higher variance); large $s \implies$ global fit.<br>
+          &bull; <b>GAM Limit:</b> Additive form <b>excludes interactions</b> unless bivariate $f_{jk}(X_j,X_k)$ is added!
+        </div>
+        <div class="logic">
+          <b>Truncated-Power Sketching Recipe:</b> For $\hat{Y} = \beta_0 + \beta_1 X + \beta_2(X-c)^2 I(X\ge c)$:<br>
+          1) $X &lt; c$: line $\beta_0+\beta_1 X$ (slope $\beta_1$). 2) $X \ge c$: expand to $aX^2+bX+d$; vertex $X = -b/(2a)$, opens down if $\beta_2 &lt; 0$. 3) At knot $X=c$: <b>$\hat{Y}$ AND $\hat{Y}'$ are continuous</b>, while <b>$\hat{Y}''$ jumps</b> ($0 \to 2\beta_2$)!
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr c-orange"><span>7. Tree-Based Methods (Regression &amp; Classification)</span></div>
+      <div class="card-body">
+        <div class="fbox">
+          <b>Reg Split:</b> $\min_{j,s}\!\left[\sum_{R_1}(y_i-\hat{y}_{R_1})^2 + \sum_{R_2}(y_i-\hat{y}_{R_2})^2\right]$ &nbsp;(pred = region mean)<br>
+          <b>Classif Impurity</b> ($\hat{p}_{mk}$ = class $k$ share; split = $\frac{n_1}{n}I_1+\frac{n_2}{n}I_2$):<br>
+          &bull; <b>Error:</b> $E = 1 - \max_k \hat{p}_{mk}$ <span class="trap">(insensitive for growing!)</span><br>
+          &bull; <b>Gini:</b> $G = \sum_k \hat{p}_{mk}(1-\hat{p}_{mk})$ (Bin: $2p(1-p)$)<br>
+          &bull; <b>Entropy:</b> $D = -\sum_k \hat{p}_{mk}\log_2\hat{p}_{mk}$ (Bin: $-[p\log_2 p+(1-p)\log_2(1-p)]$)<br>
+          <b>Cost-Complexity Pruning:</b> $\min_{T\subset T_0}\sum_{m=1}^{|T|}\sum_{R_m}(y_i-\hat{y}_{R_m})^2 + \alpha |T|$
+        </div>
+        <div class="svg-row">
+          <div style="flex:1.2; font-size:6.6pt;">
+            <b>Why Gini/Entropy &gt; Error?</b> Differentiable &amp; strictly concave $\implies$ reward <b>pure child nodes</b> even when weighted $E$ ties!<br>
+            <b>Pros/Cons:</b> Intuitive, <b>no dummy vars needed</b>; beats linear on box regions, but <b>high variance</b> &amp; poor on diagonal boundaries.
+          </div>
+          <div class="svg-box" style="flex:0.9;">
+            <svg viewBox="0 0 92 58" width="100%" height="48">
+              <line x1="10" y1="48" x2="86" y2="48" stroke="#334155" stroke-width="0.9"/>
+              <line x1="10" y1="5" x2="10" y2="48" stroke="#334155" stroke-width="0.9"/>
+              <!-- Entropy (peak at y=8) -->
+              <path d="M10,48 Q48,-30 86,48" fill="none" stroke="#7e22ce" stroke-width="1.2"/>
+              <!-- Gini (peak at y=28) -->
+              <path d="M10,48 Q48,8 86,48" fill="none" stroke="#ea580c" stroke-width="1.3"/>
+              <!-- Misclass tent (peak at y=28) -->
+              <polyline points="10,48 48,28 86,48" fill="none" stroke="#1d4ed8" stroke-width="1.1" stroke-dasharray="2.5,1.5"/>
+              <text x="53" y="13" font-size="6" font-weight="700" fill="#7e22ce">Entropy</text>
+              <text x="57" y="27" font-size="6" font-weight="700" fill="#ea580c">Gini</text>
+              <text x="36" y="42" font-size="5.6" fill="#1d4ed8">Err(tent)</text>
+              <text x="41" y="56" font-size="5.6" fill="#334155">p=0.5</text>
+            </svg>
+          </div>
+          <div class="svg-box" style="flex:0.75;">
+            <svg viewBox="0 0 74 58" width="100%" height="48">
+              <rect x="10" y="6" width="58" height="42" fill="#fff7ed" stroke="#334155" stroke-width="0.9"/>
+              <line x1="36" y1="6" x2="36" y2="48" stroke="#c2410c" stroke-width="1.2"/>
+              <line x1="36" y1="26" x2="68" y2="26" stroke="#c2410c" stroke-width="1.2"/>
+              <text x="18" y="30" font-size="6.5" font-weight="700" fill="#1e293b">R1</text>
+              <text x="48" y="19" font-size="6.5" font-weight="700" fill="#1e293b">R3</text>
+              <text x="48" y="40" font-size="6.5" font-weight="700" fill="#1e293b">R2</text>
+              <text x="27" y="56" font-size="5.8" fill="#334155">X1 &rarr;</text>
+              <text x="2" y="31" font-size="5.8" fill="#334155" transform="rotate(-90 6,31)">X2</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2 - COL 2 -->
+  <div class="col">
+    <div class="card">
+      <div class="card-hdr c-orange"><span>7b. Ensemble Trees: Bagging, Random Forest &amp; Boosting</span></div>
+      <div class="card-body">
+        <table>
+          <tr><th>Method</th><th>Data</th><th>Trees</th><th>Mechanism</th><th>Overfits large $B$?</th></tr>
+          <tr><td><b>Bagging</b></td><td>Bootstrap</td><td>Deep, unpruned</td><td>Avg ($\text{Var}=\sigma^2/n$)</td><td><b>No</b> (plateaus)</td></tr>
+          <tr><td><b>Random Forest</b></td><td>Bootstrap</td><td>Deep, unpruned</td><td>$m&lt;p$ feats/split ($m\approx\sqrt{p}$) $\to$ <b>decorrelates</b></td><td><b>No</b> (plateaus below Bag)</td></tr>
+          <tr><td><b>Boosting</b></td><td><b>No boot</b> (orig.)</td><td>Sequential, shallow ($d$)</td><td>Fits residuals slowly ($\lambda$)</td><td><b>YES!</b> (tune $B$ via CV)</td></tr>
+        </table>
+        <div class="fbox">
+          <b>Reg Boosting:</b> $\hat{f}(x) \leftarrow \hat{f}(x) + \lambda\hat{f}^b(x),\;\; r_i \leftarrow r_i - \lambda\hat{f}^b(x_i)$ &nbsp;(tune $B, \lambda, d$)<br>
+          <b>AdaBoost ($y_i\in\{-1,+1\}$):</b> $w_{1,i}=\frac{1}{n}$; $e_m = \sum w_{m,i} I(y_i\neq h_m(x_i))$;<br>
+          $\alpha_m = \frac{1}{2}\log\!\left(\frac{1-e_m}{e_m}\right)$; $w_{m+1,i} = \frac{w_{m,i}e^{-y_i\alpha_m h_m(x_i)}}{Z_m}$; $G(x) = \text{sign}\!\left(\sum \alpha_m h_m(x)\right)$
+        </div>
+        <div class="trick">
+          <b>Ensemble Logic Tricks:</b> (1) <b>Bagging = RF with $m = p$</b>. RF beats Bagging when 1 strong predictor dominates splits. At $m=1$, error is high; drops &amp; flattens at moderate $m$. (2) <b>Majority Vote vs. Avg Prob can DISAGREE!</b> (e.g. 6 weak $+$'s at $0.55$ vs 4 strong $-$'s at $0.10$: Vote=$+$, Mean=$0.37 \to -$). (3) Variable importance = total RSS (reg) or Gini (classif) decrease.
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr c-rose"><span>8. Support Vector Machines (SVM)</span></div>
+      <div class="card-body">
+        <div class="fbox">
+          <b>Hyperplane:</b> $f(\mathbf{x}) = \beta_0 + \mathbf{x}^T\boldsymbol{\beta} = 0$, signed dist $= \frac{f(\mathbf{x})}{\|\boldsymbol{\beta}\|}$, pred $= \text{sign}(f(\mathbf{x}^*))$<br>
+          <b>Soft-Margin SVC:</b> $\max M \;\text{ s.t. }\|\boldsymbol{\beta}\|_2=1,\; y_i f(\mathbf{x}_i) \ge M(1-\epsilon_i),\; \epsilon_i\ge 0,\; \sum\epsilon_i \le C$<br>
+          <b>SVM Kernel Form:</b> $f(x) = \beta_0 + \sum_{i\in\mathcal{S}} \alpha_i K(x, x_i)$ &nbsp;(only $\mathcal{S}$: $\alpha_i \neq 0$)
+        </div>
+        <div class="svg-row">
+          <div style="flex:1.35; font-size:6.7pt;">
+            <b>Slack $\epsilon_i$ Regions:</b><br>
+            &bull; $\epsilon_i = 0$: safe side of margin (<b>NOT SV</b>)<br>
+            &bull; $0 &lt; \epsilon_i \le 1$: inside margin, right side (<b>SV</b>)<br>
+            &bull; $\epsilon_i &gt; 1$: wrong side of line = <b>misclassified (SV)</b><br>
+            <b>Invariance:</b> Moving non-SV ($\epsilon_i=0$) does <b>NOTHING</b> to hyperplane!
+          </div>
+          <div class="svg-box" style="flex:0.95;">
+            <svg viewBox="0 0 96 56" width="100%" height="48">
+              <!-- Linear soft margin -->
+              <line x1="6" y1="50" x2="43" y2="6" stroke="#1e293b" stroke-width="1.3"/>
+              <line x1="2" y1="38" x2="32" y2="2" stroke="#64748b" stroke-width="0.8" stroke-dasharray="2,1.5"/>
+              <line x1="16" y1="54" x2="47" y2="16" stroke="#64748b" stroke-width="0.8" stroke-dasharray="2,1.5"/>
+              <circle cx="11" cy="14" r="2.1" fill="#2563eb"/>
+              <circle cx="16" cy="20" r="2.3" fill="#2563eb" stroke="#000" stroke-width="0.7"/>
+              <circle cx="29" cy="29" r="2.3" fill="#2563eb" stroke="#dc2626" stroke-width="0.9"/>
+              <circle cx="39" cy="40" r="2.1" fill="#ea580c"/>
+              <text x="1" y="54" font-size="5.5" font-weight="700" fill="#dc2626">&epsilon;&gt;1(err)</text>
+              <!-- Radial kernel -->
+              <ellipse cx="73" cy="26" rx="14" ry="12" fill="#dbeafe" stroke="#be123c" stroke-width="1.3"/>
+              <circle cx="70" cy="24" r="1.9" fill="#2563eb"/><circle cx="76" cy="28" r="1.9" fill="#2563eb"/>
+              <circle cx="55" cy="14" r="1.9" fill="#ea580c"/><circle cx="89" cy="16" r="1.9" fill="#ea580c"/>
+              <circle cx="56" cy="40" r="1.9" fill="#ea580c"/><circle cx="87" cy="40" r="1.9" fill="#ea580c"/>
+              <text x="54" y="54" font-size="5.8" font-weight="700" fill="#be123c">Radial (RBF)</text>
+            </svg>
+          </div>
+        </div>
+        <table>
+          <tr><th>Kernel</th><th>$K(x_i, x_{i'})$</th><th>Params</th><th>Boundary</th></tr>
+          <tr><td><b>Linear</b> (=SVC)</td><td>$\mathbf{x}_i^T \mathbf{x}_{i'}$</td><td>$C$</td><td>Straight line</td></tr>
+          <tr><td><b>Polynomial</b></td><td>$(1 + \mathbf{x}_i^T \mathbf{x}_{i'})^d$</td><td>$C, d$</td><td>Curved poly</td></tr>
+          <tr><td><b>Radial (RBF)</b></td><td>$\exp(-\gamma\|\mathbf{x}_i - \mathbf{x}_{i'}\|^2)$</td><td>$C, \gamma$</td><td>Closed loops ($\infty$-D)</td></tr>
+        </table>
+        <div class="trick">
+          <b>CRITICAL $C$ TRAP:</b> Under slack-budget $\sum\epsilon_i \le C$: <b>Small $C$</b> = narrow margin, <b>low bias / high var</b>; <b>Large $C$</b> = wide margin, <b>high bias / low var</b>! <i>(Warning: <code>sklearn</code> <code>SVC(C=...)</code> uses the INVERSE penalty convention: tiny <code>C=0.01</code> underfits!)</i> Kernel Trick avoids explicit $\infty$-D coords (only $\binom{n}{2}$ pairs).
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr c-slate"><span>Quick Deduction Traps (Think Before Answering!)</span></div>
+      <div class="card-body">
+        <ul>
+          <li><b>High $R^2$ / Low Train MSE:</b> Never proves good generalization; always check <b>Test MSE / CV</b>.</li>
+          <li><b>Non-zero $\hat{\beta}$ vs. Feature Selection:</b> Only <b>LASSO</b> zeroes out features; <b>Ridge</b> &amp; <b>PCR</b> keep all $p$ variables.</li>
+          <li><b>Bootstrap vs. Boosting Sampling:</b> Bootstrap = <b>with replacement</b> (~63.2% unique); Boosting = <b>no bootstrap</b> (sequential original data).</li>
+          <li><b>Linear Bayes Boundary + QDA:</b> QDA can look better on train, but <b>LDA wins on test</b> (lower variance).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2 - COL 3 -->
+  <div class="col">
+    <div class="card">
+      <div class="card-hdr c-teal"><span>9. PCA &amp; Principal Components Regression (PCR)</span></div>
+      <div class="card-body">
+        <div class="fbox">
+          $Z_m = \sum_{j=1}^p \phi_{jm} X_j \;\;\text{max Var}(Z_m) \text{ s.t. }\sum\phi_{jm}^2=1,\; Z_m \perp Z_{l&lt;m}$<br>
+          $\#\text{PCs}_{\max} = \min(n-1, p) \quad|\quad \text{PVE}_m = \frac{\sum_i z_{im}^2}{\sum_j\sum_i x_{ij}^2},\;\; \sum\text{PVE}_m = 1$<br>
+          <b>PCR:</b> $y_i = \theta_0 + \sum_{m=1}^M \theta_m z_{im} + \varepsilon_i$ &nbsp;(OLS on first $M$ PCs; tune $M$ via CV)
+        </div>
+        <div class="trick">
+          <b>PCA/PCR Traps:</b> (1) <b>PCA is UNSUPERVISED</b> (ignores $Y$). (2) <b>PCR is NOT feature selection!</b> Every PC uses all $p$ original predictors. (3) Always <b>center</b>; <b>standardize (SD=1)</b> when feature units differ. (4) Loadings ($\phi$) &amp; Scores ($z$) are unique up to a <b>sign flip ($\pm$)</b>. (5) Pick # PCs at <b>Scree plot elbow</b>. PCR works well only when high-variance $\mathbf{X}$ directions align with $Y$.
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr c-indigo"><span>10. Deep Learning (MLP, CNN, RNN)</span></div>
+      <div class="card-body">
+        <div class="fbox">
+          $A_k = g\!\left(w_{k0}+\sum_{j=1}^p w_{kj}X_j\right),\;\; f(X) = \beta_0 + \sum_{k=1}^K \beta_k A_k$<br>
+          <b>Sigmoid:</b> $\frac{e^z}{1+e^z}$ | <b>ReLU:</b> $\max(0, z)$<br>
+          <b>2-Hidden MLP:</b> $\mathbf{W}^{(3)}g(\mathbf{W}^{(2)}g(\mathbf{W}^{(1)}\mathbf{X}+\mathbf{b}^{(1)})+\mathbf{b}^{(2)})+b^{(3)}$<br>
+          <b>1-Hidden Params ($p\to K\to 1$):</b> $(p+1)K + (K+1) = \mathbf{pK + 2K + 1}$<br>
+          <b>General MLP Params:</b> $\sum_{l=1}^{H+1}(L_{l-1} + 1)\cdot L_l$ <span class="trap"><b>(add +1 bias/layer!)</b></span>
+        </div>
+        <ul>
+          <li><b>Fitting:</b> Nonconvex (local minima) $\to$ slow gradient descent + <b>early stopping</b>; Overfitting $\to$ <b>$L_1/L_2$ weight decay</b> + <b>Dropout</b> (randomly drops units).</li>
+          <li><b>CNN (Images):</b> <b>Convolve-then-pool</b> (filters find local patterns $\to$ pooling downsamples). <b>RNN / LSTM (Sequences):</b> text, speech, time series (lag $L$).</li>
+          <li><b>When to Use:</b> Huge $n$ + low interpretability need. On small tabular $n$, Lasso/trees often outperform DL!</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr c-slate"><span>Master Hyperparameter Flexibility &amp; Pipeline Logic</span></div>
+      <div class="card-body">
+        <table>
+          <tr><th>Method</th><th>Param</th><th>Flex $\uparrow$ (Bias$\downarrow$ Var$\uparrow$)</th><th>Flex $\downarrow$ (Bias$\uparrow$ Var$\downarrow$)</th></tr>
+          <tr><td><b>KNN</b></td><td>$K$</td><td>Smaller $K$ ($K=1$)</td><td>Larger $K$</td></tr>
+          <tr><td><b>Ridge / LASSO</b></td><td>$\lambda$ / $s$</td><td>Smaller $\lambda$ / Larger $s$</td><td>Larger $\lambda$ / Smaller $s$</td></tr>
+          <tr><td><b>Reg. Spline</b></td><td>$K$ knots</td><td>More knots</td><td>Fewer knots</td></tr>
+          <tr><td><b>Smooth. Spline</b></td><td>$\lambda$</td><td>Smaller $\lambda$ ($0=$interp.)</td><td>Larger $\lambda$ ($\infty=$linear)</td></tr>
+          <tr><td><b>Local Reg.</b></td><td>Span $s$</td><td>Smaller $s$ (wiggly)</td><td>Larger $s$ (global)</td></tr>
+          <tr><td><b>Tree Pruning</b></td><td>$\alpha$</td><td>Smaller $\alpha$ (big tree)</td><td>Larger $\alpha$ (small tree)</td></tr>
+          <tr><td><b>Boosting</b></td><td>$B, \lambda, d$</td><td>Larger $B$, larger $d$</td><td>Smaller $B, \lambda, d$</td></tr>
+          <tr><td><b>SVM (Budget)</b></td><td>$C$</td><td><b>Smaller $C$</b> (narrow)</td><td><b>Larger $C$</b> (wide)</td></tr>
+          <tr><td><b>PCR</b></td><td>$M$ PCs</td><td>Larger $M$ ($M=p=$OLS)</td><td>Smaller $M$</td></tr>
+        </table>
+        <div class="logic" style="margin-top:2px;">
+          <b>Pipeline Hygiene:</b> Always fit scalers on <b>train only</b> (never test &rarr; avoids leakage) for Ridge/LASSO, SVM, PCA/PCR, KNN, and NNs. Always compare models via <b>Test Error / CV</b>!
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
