@@ -13,6 +13,7 @@ An open-source, self-contained reference covering core statistical and machine l
 | [05_Applied_Exercises_and_Case_Studies.md](./05_Applied_Exercises_and_Case_Studies.md) | Applied derivations and modeling patterns covering data regimes, interaction crossovers, inverse logistic boundaries, bootstrap OOB probabilities, nested subset rules, budget $s$ vs. penalty $\lambda$, bagging aggregation, piecewise basis sketching, and practical scaling/imbalance pitfalls. |
 | [06_A4_Cheatsheet_Printable.html](./06_A4_Cheatsheet_Printable.html) ([PDF](./06_A4_Cheatsheet_Printable.pdf)) | Ready-to-print condensed 2-page (1 double-sided A4 landscape, 3-column) formula, logic-trick, and mini-diagram cheat sheet. |
 | [07_QA_Study_Deck.md](./07_QA_Study_Deck.md) ([PDF](./07_QA_Study_Deck.pdf)) | Scroll-free interleaved Q&A study deck (with printable PDF including a front quick-reference Conceptual Traps guide + all 72 questions paired directly with their solutions). |
+| [08_Concept_Decoder.md](./08_Concept_Decoder.md) ([PDF](./08_Concept_Decoder.pdf)) | Atomic concept-by-concept decoder: one-sentence plain-English explanation + core formula + targeted intuition strictly for tricky/non-obvious equations. |
 
 ## Core Areas Covered
 
