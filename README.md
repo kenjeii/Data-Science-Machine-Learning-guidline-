@@ -14,6 +14,7 @@ An open-source, self-contained reference covering core statistical and machine l
 | [06_A4_Cheatsheet_Printable.html](./06_A4_Cheatsheet_Printable.html) ([PDF](./06_A4_Cheatsheet_Printable.pdf)) | Ready-to-print condensed 2-page (1 double-sided A4 landscape, 3-column) formula, logic-trick, and mini-diagram cheat sheet. |
 | [07_QA_Study_Deck.md](./07_QA_Study_Deck.md) ([PDF](./07_QA_Study_Deck.pdf)) | Scroll-free interleaved Q&A study deck (with printable PDF including a front quick-reference Conceptual Traps guide + all 72 questions paired directly with their solutions). |
 | [08_Concept_Decoder.md](./08_Concept_Decoder.md) ([PDF](./08_Concept_Decoder.pdf)) | Atomic concept-by-concept decoder: one-sentence plain-English explanation + core formula + targeted intuition strictly for tricky/non-obvious equations. |
+| [09_MCSQ_HighProb_and_Edge_Set.md](./09_MCSQ_HighProb_and_Edge_Set.md) ([PDF](./09_MCSQ_HighProb_and_Edge_Set.pdf)) | 50 fresh interleaved MC & short-answer drills split into Tier 1 (30 Highest-Probability Core questions) and Tier 2 (20 Low-Probability Edge & Separator questions). |
 
 ## Core Areas Covered
 
