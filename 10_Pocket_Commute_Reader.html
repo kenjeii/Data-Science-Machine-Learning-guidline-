@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Machine Learning Pocket Commute Reader</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false
+  });"></script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #0f172a;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  
+  body {
+    font-size: 15.5px;
+    line-height: 1.55;
+    background: #f1f5f9;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 0 10px 40px;
+  }
+  .pill-bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 8px 4px;
+    background: rgba(241,245,249,0.95);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid #cbd5e1;
+    margin: 0 -10px 12px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .pill-bar a {
+    flex: 0 0 auto;
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1.5px solid;
+    background: #fff;
+    white-space: nowrap;
+  }
+  .sec-card {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.08);
+    margin-bottom: 18px;
+    overflow: hidden;
+    scroll-margin-top: 54px;
+  }
+  .hero { border-radius: 10px; margin: 10px 0 12px; padding: 14px 16px; }
+  .hero h1 { font-size: 20px; }
+  .hero p { font-size: 13.5px; }
+
+  .hero {
+    background: #0f172a;
+    color: #fff;
+  }
+  .hero h1 { margin: 0 0 3px; }
+  .hero p { margin: 0; color: #cbd5e1; }
+  .sec-banner {
+    color: #fff;
+    padding: 7px 10px;
+  }
+  .sec-num {
+    font-size: 0.72em;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    opacity: 0.85;
+    display: block;
+  }
+  .sec-banner h2 {
+    margin: 1px 0 0;
+    font-size: 1.18em;
+    line-height: 1.25;
+  }
+  .sec-body {
+    padding: 7px 6px 8px;
+  }
+  .box-lbl {
+    font-size: 0.73em;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    margin-bottom: 3px;
+  }
+  .big-idea {
+    background: #eff6ff;
+    border-left: 3px solid #2563eb;
+    border-radius: 4px;
+    padding: 6px 8px;
+    margin-bottom: 7px;
+  }
+  .big-lbl { color: #1d4ed8; }
+  .big-idea p { margin: 0; }
+  .concepts-blk {
+    margin-bottom: 7px;
+  }
+  .con-lbl { color: #334155; padding-left: 2px; }
+  .c-list {
+    margin: 2px 0 0;
+    padding-left: 16px;
+  }
+  .c-list > li {
+    margin-bottom: 4px;
+  }
+  .sub-list {
+    margin: 2px 0 3px;
+    padding-left: 15px;
+  }
+  .sub-list li {
+    margin-bottom: 2px;
+  }
+  .disp-math {
+    text-align: center;
+    margin: 3px 0 4px -10px;
+    padding: 3px 4px;
+    background: #f8fafc;
+    border-radius: 3px;
+  }
+  .cont-line {
+    margin: 1px 0 3px;
+  }
+  .trap-blk {
+    background: #fef2f2;
+    border-left: 3px solid #dc2626;
+    border-radius: 4px;
+    padding: 6px 8px;
+    margin-bottom: 7px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .trap-lbl { color: #991b1b; }
+  .trap-blk ul {
+    margin: 2px 0 0;
+    padding-left: 15px;
+  }
+  .trap-blk li {
+    margin-bottom: 2.5px;
+  }
+  .chk-blk {
+    background: #f0fdf4;
+    border-left: 3px solid #16a34a;
+    border-radius: 4px;
+    padding: 6px 8px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .chk-lbl { color: #166534; }
+  .chk-item {
+    margin-top: 4px;
+    padding-top: 3px;
+    border-top: 0.5px dashed #bbf7d0;
+  }
+  .chk-item:first-of-type { border-top: none; padding-top: 0; }
+  .chk-q { font-weight: 600; color: #0f172a; }
+  .chk-a { color: #14532d; margin-top: 1.5px; }
+  .chk-det {
+    margin-top: 6px;
+    background: #fff;
+    border: 1px solid #bbf7d0;
+    border-radius: 6px;
+    padding: 6px 9px;
+  }
+  .chk-det summary {
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .chk-det .chk-a {
+    margin-top: 5px;
+    padding-top: 4px;
+    border-top: 1px dashed #bbf7d0;
+  }
+  code {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 0.9em;
+    background: #e2e8f0;
+    padding: 0 3px;
+    border-radius: 2px;
+  }
+  .katex { font-size: 0.98em !important; }
+  .katex-display { margin: 2px 0 !important; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>ML Pocket Commute Reader</h1>
+  <p>10 Bite-Sized Sections for Phone &amp; On-the-Go Review &bull; Big Idea &rarr; Concepts &rarr; Traps &rarr; Self-Check</p>
+</div>
+<nav class="pill-bar"><a href="#sec-1" style="border-color:#1d4ed8; color:#1d4ed8;">1. Foundations</a><a href="#sec-2" style="border-color:#4338ca; color:#4338ca;">2. Linear Regression</a><a href="#sec-3" style="border-color:#0f766e; color:#0f766e;">3. Classification</a><a href="#sec-4" style="border-color:#15803d; color:#15803d;">4. Resampling</a><a href="#sec-5" style="border-color:#7e22ce; color:#7e22ce;">5. Model Selection</a><a href="#sec-6" style="border-color:#b45309; color:#b45309;">6. Nonlinear Modeling</a><a href="#sec-7" style="border-color:#c2410c; color:#c2410c;">7. Tree-Based Methods</a><a href="#sec-8" style="border-color:#be123c; color:#be123c;">8. Support Vector Machines</a><a href="#sec-9" style="border-color:#0369a1; color:#0369a1;">9. PCA</a><a href="#sec-10" style="border-color:#334155; color:#334155;">10. Deep Learning</a></nav>
+
+<section id="sec-1" class="sec-card">
+  <div class="sec-banner" style="background:#1d4ed8;">
+    <span class="sec-num">SECTION 1 / 10</span>
+    <h2>Foundations &amp; Bias–Variance</h2>
+  </div>
+  <div class="sec-body">
+    <div class="big-idea">
+      <div class="box-lbl big-lbl">THE BIG IDEA</div>
+      <p>Every dataset comes from a hidden true pattern plus random noise: $Y = f(\mathbf{X}) + \varepsilon$. Your job is to estimate $\hat{f}$ so it generalizes well to <strong>brand-new unseen data</strong> (lowest Test MSE)—not just memorize the training sample.</p>
+    </div>
+    <div class="concepts-blk">
+      <div class="box-lbl con-lbl">KEY CONCEPTS</div>
+      <ul class='c-list'>
+<li><strong>Supervised vs. Unsupervised:</strong> Supervised has labels $Y$ (<strong>Regression</strong> = continuous $Y$; <strong>Classification</strong> = categorical $Y$). Unsupervised has only $\mathbf{X}$ (clustering, PCA). Pick methods mainly by <strong>$Y$ type</strong>.</li>
+<li><strong>Prediction vs. Inference:</strong> Prediction = black-box accuracy ($\hat{Y}$). Inference = understanding <em>how</em> each $X_j$ drives $Y$ (needs simple, readable models).</li>
+<li><strong>Parametric vs. Non-Parametric:</strong> Parametric assumes a fixed equation (needs less data, risks bias). Non-parametric assumes no fixed shape (flexible, needs huge $n$).</li>
+<li><strong>Bias–Variance Tradeoff:</strong></li>
+<div class='disp-math'>$$\text{Test MSE} = \text{Bias}^2 + \text{Variance} + \text{Var}(\varepsilon)$$</div>
+<div class='cont-line'>More flexible $\implies$ <strong>Bias $\downarrow$, Variance $\uparrow$</strong>. Training MSE always drops; Test MSE is <strong>U-shaped</strong> above the irreducible floor $\text{Var}(\varepsilon)$.</div>
+<li><strong>4 Data Regimes:</strong></li>
+<ul class='sub-list'>
+<li>Huge $n$, small $p$ $\to$ <strong>Flexible</strong></li>
+<li>Huge $p$, small $n$ $\to$ <strong>Inflexible</strong></li>
+<li>Highly nonlinear $f$ $\to$ <strong>Flexible</strong></li>
+<li>Huge noise $\sigma^2$ $\to$ <strong>Inflexible</strong></li>
+</ul>
+</ul>
+    </div>
+    <div class="trap-blk">
+      <div class="box-lbl trap-lbl">WATCH-OUT TRAPS</div>
+      <ul><li><strong>Lowest Training MSE $\neq$ Lowest Test MSE</strong> (that&#x27;s usually overfitting!).</li><li>Expected Test MSE can <strong>never</strong> drop below irreducible noise $\text{Var}(\varepsilon)$.</li></ul>
+    </div>
+    <div class="chk-blk">
+      <div class="box-lbl chk-lbl">10-SECOND SELF-CHECK (TAP TO REVEAL)</div>
+      <details class="chk-det"><summary>1. <em>Why might a simple linear model beat a complex neural net?</em></summary><div class="chk-a"><strong>Check:</strong> Less variance—less likely to overfit noise when $n$ is small or noise $\sigma^2$ is high.</div></details><details class="chk-det"><summary>2. <em>True/False: Increasing flexibility lowers both bias and variance.</em></summary><div class="chk-a"><strong>Check:</strong> <strong>False</strong>—bias goes down, variance goes <strong>up</strong>.</div></details>
+    </div>
+  </div>
+</section>
+<section id="sec-2" class="sec-card">
+  <div class="sec-banner" style="background:#4338ca;">
+    <span class="sec-num">SECTION 2 / 10</span>
+    <h2>Linear Regression &amp; Diagnostics</h2>
+  </div>
+  <div class="sec-body">
+    <div class="big-idea">
+      <div class="box-lbl big-lbl">THE BIG IDEA</div>
+      <p>Linear regression fits a straight line or hyperplane minimizing squared vertical errors ($\text{RSS}$). Once fitted, you test significance ($t$-test, $F$-test), measure fit ($R^2$, $R_a^2$, RSE), and run <strong>5 diagnostics</strong> to make sure assumptions aren&#x27;t broken.</p>
+    </div>
+    <div class="concepts-blk">
+      <div class="box-lbl con-lbl">KEY CONCEPTS</div>
+      <ul class='c-list'>
+<li><strong>Model &amp; OLS:</strong> $Y = \beta_0 + \sum_{j=1}^p \beta_j X_j + \varepsilon$, minimizing $\text{RSS} = \sum(y_i - \hat{y}_i)^2$. Slope $\beta_j$ = change in $Y$ per $+1$ in $X_j$, <strong>holding all other predictors constant</strong>.</li>
+<li><strong>Testing:</strong> Individual <strong>$t$-test</strong> ($t = \hat{\beta}_j/\text{SE}$) tests $H_0: \beta_j = 0$. Overall <strong>$F$-test</strong> tests whether <em>at least one</em> $\beta_j \neq 0$.</li>
+<li><strong>Fit Quality:</strong> $\text{RSE} = \sqrt{\text{RSS}/(n-p-1)}$ (noise size in units of $Y$). $R^2 = 1 - \text{RSS}/\text{TSS}$ (share of variance explained). Adjusted $R_a^2 = 1 - \frac{\text{RSS}/(n-p-1)}{\text{TSS}/(n-1)}$ penalizes extra variables.</li>
+<li><strong>Intervals:</strong> <strong>Prediction interval</strong> (single new $Y$) is <strong>always wider</strong> than <strong>Confidence interval</strong> (average $E(Y|X)$) because it adds $\varepsilon$.</li>
+<li><strong>Dummies &amp; Interactions:</strong> $k$ categories $\implies k - 1$ dummies (omitted = baseline $\beta_0$; coding <code>0/1</code> vs <code>-1/+1</code> leaves $\hat{y}_i$ and $R^2$ identical). Interaction $X_1 X_2$ changes slopes (non-parallel lines); group crossover at $X_1^* = -\hat{\beta}_{\text{group}}/\hat{\beta}_{\text{inter}}$.</li>
+<li><strong>The 5 Diagnostics:</strong></li>
+<ul class='sub-list'>
+<li><strong>Non-linearity:</strong> Curve in $e_i$ vs. $\hat{y}_i$ $\to$ transform <strong>$X$</strong> ($X^2, \log X$).</li>
+<li><strong>Heteroscedasticity:</strong> Funnel in $e_i$ vs. $\hat{y}_i$ $\to$ transform <strong>$Y$</strong> ($\log Y, \sqrt{Y}$) or WLS.</li>
+<li><strong>Outliers (bad $y$):</strong> Studentized $|r_i| &gt; 3$ $\to$ fix/drop only if recording error.</li>
+<li><strong>High Leverage (bad $x$):</strong> $h_i \gg \frac{p+1}{n}$ $\to$ can distort slope even with a small residual!</li>
+<li><strong>Collinearity:</strong> $\text{VIF}_j = \frac{1}{1 - R^2_{X_j|X_{-j}}} &gt; 5$ $\to$ inflates SE, hides $t$-test significance $\to$ drop/combine.</li>
+</ul>
+</ul>
+    </div>
+    <div class="trap-blk">
+      <div class="box-lbl trap-lbl">WATCH-OUT TRAPS</div>
+      <ul><li>Adding noise variables <strong>never lowers $R^2$</strong>, but <strong>can lower Adjusted $R_a^2$</strong>.</li><li>A tiny slope (e.g. $0.01$) is <strong>NOT</strong> automatically insignificant—depends on $X$ scale; always check <strong>p-value</strong>!</li><li><strong>Regularization is NOT a diagnostic.</strong></li></ul>
+    </div>
+    <div class="chk-blk">
+      <div class="box-lbl chk-lbl">10-SECOND SELF-CHECK (TAP TO REVEAL)</div>
+      <details class="chk-det"><summary>1. <em>Residual plot looks like a widening megaphone. Transform $X$ or $Y$?</em></summary><div class="chk-a"><strong>Check:</strong> Transform <strong>$Y$</strong> ($\log Y$ or $\sqrt{Y}$) or use WLS (that&#x27;s heteroscedasticity).</div></details><details class="chk-det"><summary>2. <em>Simple LR says $X_3$ is significant; Multiple LR says it isn&#x27;t. Why?</em></summary><div class="chk-a"><strong>Check:</strong> Confounding—$X_3$ was correlated with another active predictor and stole proxy credit.</div></details>
+    </div>
+  </div>
+</section>
+<section id="sec-3" class="sec-card">
+  <div class="sec-banner" style="background:#0f766e;">
+    <span class="sec-num">SECTION 3 / 10</span>
+    <h2>Classification &amp; ROC / AUC</h2>
+  </div>
+  <div class="sec-body">
+    <div class="big-idea">
+      <div class="box-lbl big-lbl">THE BIG IDEA</div>
+      <p>When $Y$ is categorical, linear regression fails because outputs leave $[0,1]$. Instead, use <strong>Logistic Regression</strong>, generative <strong>Bayes/LDA/QDA/Naïve Bayes</strong>, or non-parametric <strong>KNN</strong>—and evaluate with confusion matrices, thresholds, and ROC/AUC.</p>
+    </div>
+    <div class="concepts-blk">
+      <div class="box-lbl con-lbl">KEY CONCEPTS</div>
+      <ul class='c-list'>
+<li><strong>Logistic Regression:</strong> Models <strong>log-odds</strong> linearly: $\log\frac{P}{1-P} = \eta = \beta_0 + \sum \beta_j X_j$, so $P(Y=1) = \frac{e^\eta}{1+e^\eta}$. Fit by <strong>MLE</strong>, tested by <strong>$z$-test</strong>. Multi-class via <strong>Multinomial Logistic</strong>.</li>
+<ul class='sub-list'>
+<li><em>50% boundary shortcut:</em> $P = 0.5 \iff \text{odds} = 1 \iff \eta = 0$.</li>
+</ul>
+<li><strong>Bayes Classifier:</strong> Theoretical gold standard assigning max $P(Y=k|x) \propto \pi_k f_k(x)$ (true $f_k$ unknown).</li>
+<li><strong>LDA:</strong> Assumes Normal $X$ per class + <strong>shared covariance $\Sigma$</strong> $\implies$ <strong>linear</strong> boundary ($x_0 = \frac{\mu_1+\mu_2}{2}$ for 1D equal priors). Works for $K \ge 2$; more stable than Logistic under perfect separation.</li>
+<li><strong>QDA:</strong> Assumes Normal $X$ + <strong>class-specific $\Sigma_k$</strong> $\implies$ <strong>quadratic</strong> boundary. Wins when $\Sigma_k$ differ and $n$ is large; overfits when $n$ is small or true boundary is linear.</li>
+<li><strong>Naïve Bayes:</strong> Assumes <strong>conditional independence</strong> within each class ($f_k(x) = \prod f_{kj}(x_j)$). Great low-variance model when $n$ is small relative to $p$; equals LDA if normal + diagonal shared $\Sigma$.</li>
+<li><strong>KNN:</strong> Majority vote of $K$ nearest training points (non-parametric). Flexibility $\propto 1/K$ ($K=1$ overfits jagged islands; large $K$ smooths).</li>
+<li><strong>Metrics &amp; ROC/AUC:</strong> $\text{Sens (TPR)} = TP/P$, $\text{Spec} = TN/N = 1 - \text{FPR}$. ROC plots <strong>Sens vs. $1 - \text{Spec}$</strong> across all thresholds; diagonal = random ($\text{AUC}=0.5$), top-left $(0,1)$ = ideal ($\text{AUC}=1$).</li>
+</ul>
+    </div>
+    <div class="trap-blk">
+      <div class="box-lbl trap-lbl">WATCH-OUT TRAPS</div>
+      <ul><li><strong>True boundary is linear:</strong> QDA may edge out LDA on <em>training</em>, but <strong>LDA wins on test</strong>! As $n \to \infty$, QDA improves relative to LDA.</li><li>Lowering threshold ($0.5 \to 0.2$) raises <strong>Sensitivity</strong>, lowers <strong>Specificity</strong>, and leaves <strong>AUC unchanged</strong>.</li><li><strong>Imbalance trap:</strong> Predicting all negative on 97/3 data scores 97% accuracy with <strong>0% Recall</strong>!</li><li><strong>AUC = 0.18</strong> is NOT useless—flip predictions to get <strong>AUC = 0.82</strong>!</li></ul>
+    </div>
+    <div class="chk-blk">
+      <div class="box-lbl chk-lbl">10-SECOND SELF-CHECK (TAP TO REVEAL)</div>
+      <details class="chk-det"><summary>1. <em>Does Logistic Regression handle $&gt; 2$ classes?</em></summary><div class="chk-a"><strong>Check:</strong> <strong>Yes</strong> (Multinomial Logistic Regression).</div></details><details class="chk-det"><summary>2. <em>In KNN, what happens as $K$ increases from 1 to 50?</em></summary><div class="chk-a"><strong>Check:</strong> Flexibility drops, bias rises, variance drops (smoother boundary).</div></details>
+    </div>
+  </div>
+</section>
+<section id="sec-4" class="sec-card">
+  <div class="sec-banner" style="background:#15803d;">
+    <span class="sec-num">SECTION 4 / 10</span>
+    <h2>Resampling (CV &amp; Bootstrap)</h2>
+  </div>
+  <div class="sec-body">
+    <div class="big-idea">
+      <div class="box-lbl big-lbl">THE BIG IDEA</div>
+      <p>When you don&#x27;t have a separate test set (or analytic SE formula), <strong>resampling</strong> reuses your training data—<strong>Cross-Validation</strong> estimates test error / picks flexibility, while the <strong>Bootstrap</strong> estimates standard errors.</p>
+    </div>
+    <div class="concepts-blk">
+      <div class="box-lbl con-lbl">KEY CONCEPTS</div>
+      <ul class='c-list'>
+<li><strong>Validation Set:</strong> Single random split. Fast and simple, but high split variance and overestimates test error (trained on less data).</li>
+<li><strong>LOOCV ($k = n$):</strong> Holds out 1 point at a time ($n$ fits). Low bias ($n - 1$ train), <strong>deterministic</strong> (seed-invariant), computationally heavy.</li>
+<ul class='sub-list'>
+<li><em>1-fit shortcut:</em> $\text{CV}_{(n)} = \frac{1}{n}\sum\left(\frac{y_i - \hat{y}_i}{1 - h_i}\right)^2$ — <strong>OLS linear/poly ONLY!</strong></li>
+</ul>
+<li><strong>$k$-Fold CV ($k = 5$ or $10$):</strong> Best empirical balance of speed, bias, and variance. Very reliable for <strong>model selection</strong> (finding the minimum flexibility point). Classification replaces MSE with misclassification error.</li>
+<li><strong>Bootstrap:</strong> Draws $B$ resamples of size $n$ <strong>WITH replacement</strong> to compute $\text{SE}_B(\hat{\alpha})$ for any estimator.</li>
+<ul class='sub-list'>
+<li><strong>OOB &amp; Inclusion:</strong> $P(j \notin \text{boot}) = (1 - 1/n)^n \to e^{-1} \approx \mathbf{36.8\%}$; included $\approx \mathbf{63.2\%}$.</li>
+</ul>
+</ul>
+    </div>
+    <div class="trap-blk">
+      <div class="box-lbl trap-lbl">WATCH-OUT TRAPS</div>
+      <ul><li><strong>LOOCV Variance Paradox:</strong> Zero <em>seed</em> variance, yet <strong>higher sampling variance</strong> across populations than 10-fold CV because the $n$ training folds share $n - 2$ points (highly correlated models).</li><li>LOOCV shortcut <strong>does NOT work</strong> for logistic regression, LDA, or trees!</li></ul>
+    </div>
+    <div class="chk-blk">
+      <div class="box-lbl chk-lbl">10-SECOND SELF-CHECK (TAP TO REVEAL)</div>
+      <details class="chk-det"><summary>1. <em>Change the random seed in LOOCV—do the errors change?</em></summary><div class="chk-a"><strong>Check:</strong> <strong>No</strong>, identical results ($k = n$ has zero random splitting).</div></details><details class="chk-det"><summary>2. <em>In Bootstrap, do we sample with or without replacement?</em></summary><div class="chk-a"><strong>Check:</strong> <strong>WITH replacement</strong> (~63.2% unique points per sample).</div></details>
+    </div>
+  </div>
+</section>
+<section id="sec-5" class="sec-card">
+  <div class="sec-banner" style="background:#7e22ce;">
+    <span class="sec-num">SECTION 5 / 10</span>
+    <h2>Model Selection &amp; Regularization</h2>
+  </div>
+  <div class="sec-body">
+    <div class="big-idea">
+      <div class="box-lbl big-lbl">THE BIG IDEA</div>
+      <p>OLS breaks when $n &lt; p$ and overfits when $n \approx p$. Improve it via <strong>Subset Selection</strong> (pick a subset of features) or <strong>Shrinkage</strong> (pull coefficients toward zero to slash variance).</p>
+    </div>
+    <div class="concepts-blk">
+      <div class="box-lbl con-lbl">KEY CONCEPTS</div>
+      <ul class='c-list'>
+<li><strong>Subset Selection:</strong></li>
+<ul class='sub-list'>
+<li><strong>Best Subset:</strong> Checks all $2^p$ models. Guaranteed lowest <strong>training RSS</strong> for each size $k$, infeasible for $p &gt; 40$.</li>
+<li><strong>Forward / Backward Stepwise:</strong> Checks $1 + \frac{p(p+1)}{2}$ models. <strong>Backward requires $n &gt; p$</strong>; <strong>Forward works when $n &lt; p$</strong>.</li>
+</ul>
+<li><strong>Indirect Criteria (Linear, $d$ predictors):</strong> Smaller is better for $C_p = \frac{1}{n}(\text{RSS}+2d\hat{\sigma}^2)$, $\text{AIC} \propto C_p$, and $\text{BIC} = \frac{1}{n}(\text{RSS}+\log(n)d\hat{\sigma}^2)$. BIC penalizes harder ($\log n &gt; 2$ for $n &gt; 7$) $\implies$ picks <strong>smaller models</strong>.</li>
+<li><strong>Ridge ($L_2$):</strong> Minimizes $\text{RSS} + \lambda\sum\beta_j^2$ (circle constraint $\sum\beta_j^2 \le s$). Shrinks smoothly toward 0, <strong>never exact 0</strong>. Wins when <strong>many dense features</strong> matter.</li>
+<li><strong>LASSO ($L_1$):</strong> Minimizes $\text{RSS} + \lambda\sum|\beta_j|$ (diamond constraint $\sum|\beta_j| \le s$). Sharp axis corners force <strong>exact zeros</strong> (<strong>feature selection!</strong>). Wins under <strong>sparsity</strong>.</li>
+<li><strong>Orthonormal ($\mathbf{X}=\mathbf{I}_p$):</strong> $\hat{\beta}^{\text{OLS}} = y_j$; $\hat{\beta}^{\text{ridge}} = \frac{y_j}{1+\lambda}$; $\hat{\beta}^{\text{lasso}} = \text{sign}(y_j)(|y_j| - \lambda/2)_+$.</li>
+<li><strong>Extensions:</strong> <strong>Group Lasso</strong> (keep/drop entire dummy groups together), <strong>Elastic Net</strong> ($L_1 + L_2$), <strong>Fused Lasso</strong> (adjacent coefficients equal).</li>
+</ul>
+    </div>
+    <div class="trap-blk">
+      <div class="box-lbl trap-lbl">WATCH-OUT TRAPS</div>
+      <ul><li><strong>Nested Subset T/F:</strong> Forward($k$) $\subseteq$ Forward($k+1$) (<strong>True</strong>); Backward($k$) $\subseteq$ Backward($k+1$) (<strong>True</strong>); <strong>Best Subset($k$) $\subseteq$ Best Subset($k+1$) (FALSE!)</strong>.</li><li><strong>Budget $s$ vs. Penalty $\lambda$ move OPPOSITE:</strong></li><li><strong>$s \uparrow$:</strong> Flex $\uparrow$ $\implies$ Train RSS $\downarrow$, Bias$^2$ $\downarrow$, Var $\uparrow$, Test MSE <strong>U-shape</strong>.</li><li><strong>$\lambda \uparrow$:</strong> Flex $\downarrow$ $\implies$ Train RSS $\uparrow$, Bias$^2$ $\uparrow$, Var $\downarrow$, Test MSE <strong>U-shape</strong>.</li><li><strong>Standardize $X$ first</strong> (unlike OLS, Ridge/LASSO depend on units) and <strong>NEVER penalize intercept $\beta_0$</strong>!</li></ul>
+    </div>
+    <div class="chk-blk">
+      <div class="box-lbl chk-lbl">10-SECOND SELF-CHECK (TAP TO REVEAL)</div>
+      <details class="chk-det"><summary>1. <em>How does LASSO improve test prediction over OLS?</em></summary><div class="chk-a"><strong>Check:</strong> By <strong>reducing variance</strong> more than it increases bias ($\Delta\text{Bias}^2 &lt; |\Delta\text{Var}|$).</div></details><details class="chk-det"><summary>2. <em>Which shrinks without setting exact zeros: Ridge or LASSO?</em></summary><div class="chk-a"><strong>Check:</strong> <strong>Ridge</strong> (smooth circle has no corners on axes).</div></details>
+    </div>
+  </div>
+</section>
+<section id="sec-6" class="sec-card">
+  <div class="sec-banner" style="background:#b45309;">
+    <span class="sec-num">SECTION 6 / 10</span>
+    <h2>Nonlinear Modeling (Splines, Local Reg, GAM)</h2>
+  </div>
+  <div class="sec-body">
+    <div class="big-idea">
+      <div class="box-lbl big-lbl">THE BIG IDEA</div>
+      <p>When straight lines underfit, bend the curve cleanly without wild polynomial explosions using <strong>piecewise splines</strong>, <strong>smoothing penalties</strong>, <strong>sliding local fits</strong>, or <strong>additive GAMs</strong>.</p>
+    </div>
+    <div class="concepts-blk">
+      <div class="box-lbl con-lbl">KEY CONCEPTS</div>
+      <ul class='c-list'>
+<li><strong>Polynomials &amp; Step Functions:</strong> Polynomials use $X, X^2, \dots, X^d$ ($d \le 4$; high degrees oscillate wildly at edges). Step functions fit flat horizontal bins.</li>
+<li><strong>Cubic Spline ($K$ interior knots):</strong> Piecewise cubics with continuous $f, f', f''$ at every knot. Basis: $x, x^2, x^3, (x-\xi_k)_+^3$. <strong>$\text{DoF} = 4(K+1) - 3K = K + 4$</strong>.</li>
+<li><strong>Natural Cubic Spline:</strong> Forces <strong>linearity outside outer boundary knots</strong> ($4$ extra constraints) $\implies$ far lower tail variance than ordinary splines or high-degree polynomials.</li>
+<li><strong>Smoothing Spline:</strong> Minimizes $\sum(y_i - g(x_i))^2 + \lambda\int(g''(t))^2 dt$. Solution = shrunken natural cubic spline with knots at all unique $x_i$. Effective DoF runs from $n$ ($\lambda=0$) down to $2$ ($\lambda\to\infty$).</li>
+<li><strong>Local Linear Regression:</strong> Fits distance-weighted lines on the $s$ nearest points. Smaller span $s$ = wigglier/higher variance. Suffers from <strong>curse of dimensionality</strong> when $p &gt; 3$–$4$.</li>
+<li><strong>GAM:</strong> $Y = \beta_0 + f_1(X_1) + \dots + f_p(X_p) + \varepsilon$. Nonlinear + interpretable per variable, but <strong>no interactions</strong> unless bivariate $f_{jk}(X_j, X_k)$ added.</li>
+</ul>
+    </div>
+    <div class="trap-blk">
+      <div class="box-lbl trap-lbl">WATCH-OUT TRAPS</div>
+      <ul><li><strong>Smoothing Spline $\lambda$ Extremes:</strong> $\lambda = 0$ <strong>interpolates</strong> every point; $\lambda \to \infty$ becomes <strong>simple linear regression</strong> ($g''=0$).</li><li><strong>Truncated-Power Knot $(X-c)_+^2$:</strong> Both $\hat{Y}$ and $\hat{Y}'$ are <strong>continuous</strong> at $X=c$; only $\hat{Y}''$ jumps!</li></ul>
+    </div>
+    <div class="chk-blk">
+      <div class="box-lbl chk-lbl">10-SECOND SELF-CHECK (TAP TO REVEAL)</div>
+      <details class="chk-det"><summary>1. <em>Cubic spline with 4 interior knots: how many DoF?</em></summary><div class="chk-a"><strong>Check:</strong> $K + 4 = 4 + 4 = \mathbf{8}$.</div></details><details class="chk-det"><summary>2. <em>What happens to a smoothing spline when $\lambda = 0$?</em></summary><div class="chk-a"><strong>Check:</strong> It <strong>interpolates</strong> all training points (severe overfitting).</div></details>
+    </div>
+  </div>
+</section>
+<section id="sec-7" class="sec-card">
+  <div class="sec-banner" style="background:#c2410c;">
+    <span class="sec-num">SECTION 7 / 10</span>
+    <h2>Tree-Based Methods &amp; Ensembles</h2>
+  </div>
+  <div class="sec-body">
+    <div class="big-idea">
+      <div class="box-lbl big-lbl">THE BIG IDEA</div>
+      <p>Single decision trees split feature space into readable rectangles—easy to explain, but unstable (high variance). <strong>Pruning</strong> trims a single tree, while <strong>Ensembles</strong> (Bagging, Random Forests, Boosting) combine many trees into powerhouse predictors.</p>
+    </div>
+    <div class="concepts-blk">
+      <div class="box-lbl con-lbl">KEY CONCEPTS</div>
+      <ul class='c-list'>
+<li><strong>Single Trees:</strong> Recursive binary splitting creates axis-aligned boxes. Regression predicts region <strong>mean</strong> (minimizes RSS). Classification predicts <strong>majority class</strong>. Natively handles categoricals (<strong>no dummy vars needed</strong>).</li>
+<li><strong>Classification Impurity:</strong> Misclassification error $E = 1 - \max \hat{p}_{mk}$ is too insensitive for <em>growing</em> (good for <em>pruning</em>). Use <strong>Gini</strong> ($G = \sum\hat{p}(1-\hat{p})$) or <strong>Cross-Entropy</strong> ($D = -\sum\hat{p}\log_2\hat{p}$)—smooth, concave, reward pure nodes.</li>
+<li><strong>Cost-Complexity Pruning:</strong> Minimize $\text{RSS} + \alpha|T|$, choosing $\alpha$ via CV.</li>
+<li><strong>Bagging:</strong> $B$ bootstrap datasets $\to$ <strong>unpruned deep trees</strong> $\to$ average ($\text{Var} = \sigma^2/n$). Plateaus as $B$ grows (does <strong>not</strong> overfit). Variable importance via total RSS/Gini drop.</li>
+<li><strong>Random Forests:</strong> Bagging + random $m &lt; p$ features per split (classif: $m \approx \sqrt{p}$; $m = p \equiv$ Bagging). <strong>Decorrelates trees</strong> so one strong feature doesn&#x27;t dominate every split!</li>
+<li><strong>Boosting:</strong> <strong>NO bootstrap!</strong> Sequential <strong>shallow</strong> trees ($d$ splits; $d=1$ = additive stumps), slow shrinkage $\lambda$ ($0.01, 0.001$). Fits leftover residuals (regression) or upweights mistakes via $w_{m+1,i} \propto w_{m,i}e^{-y_i\alpha_m h_m(x_i)}$ (<strong>AdaBoost</strong>).</li>
+</ul>
+    </div>
+    <div class="trap-blk">
+      <div class="box-lbl trap-lbl">WATCH-OUT TRAPS</div>
+      <ul><li><strong>Boosting CAN overfit if $B$ is too large</strong> (tune $B$ via CV); Bagging &amp; RF do <strong>not</strong>.</li><li><strong>Majority Vote vs. Average Probability</strong> in bagged classification can predict <strong>OPPOSITE classes</strong>!</li><li>In AdaBoost, a random weak learner ($e_m = 0.5$) gets <strong>$\alpha_m = 0$</strong> (zero vote).</li></ul>
+    </div>
+    <div class="chk-blk">
+      <div class="box-lbl chk-lbl">10-SECOND SELF-CHECK (TAP TO REVEAL)</div>
+      <details class="chk-det"><summary>1. <em>Why do Random Forests beat Bagging?</em></summary><div class="chk-a"><strong>Check:</strong> Sampling $m &lt; p$ features per split <strong>decorrelates</strong> the trees, reducing variance more when averaged.</div></details><details class="chk-det"><summary>2. <em>Which tree ensemble does NOT use bootstrap sampling?</em></summary><div class="chk-a"><strong>Check:</strong> <strong>Boosting</strong> (grows trees sequentially on original data).</div></details>
+    </div>
+  </div>
+</section>
+<section id="sec-8" class="sec-card">
+  <div class="sec-banner" style="background:#be123c;">
+    <span class="sec-num">SECTION 8 / 10</span>
+    <h2>Support Vector Machines (SVM)</h2>
+  </div>
+  <div class="sec-body">
+    <div class="big-idea">
+      <div class="box-lbl big-lbl">THE BIG IDEA</div>
+      <p>Find the widest clean buffer (&quot;margin&quot;) between classes. Relax it with slack variables to handle overlaps (<strong>Support Vector Classifier</strong>), then swap dot products for <strong>kernels</strong> to bend around nonlinear shapes (<strong>SVM</strong>).</p>
+    </div>
+    <div class="concepts-blk">
+      <div class="box-lbl con-lbl">KEY CONCEPTS</div>
+      <ul class='c-list'>
+<li><strong>Hyperplane:</strong> $f(\mathbf{x}) = \beta_0 + \mathbf{x}^T\boldsymbol{\beta} = 0$. Signed distance $= f(\mathbf{x})/\|\boldsymbol{\beta}\|$. Predict $\text{sign}(f(\mathbf{x}^*))$.</li>
+<li><strong>Maximal Margin Classifier:</strong> Linearly separable only; maximizes margin $M$ using only the closest boundary points (<strong>support vectors</strong>).</li>
+<li><strong>Soft-Margin SVC:</strong> $\max M$ s.t. $y_i f(\mathbf{x}_i) \ge M(1 - \epsilon_i)$, $\epsilon_i \ge 0$, $\sum\epsilon_i \le C$.</li>
+<ul class='sub-list'>
+<li>$\epsilon_i = 0$: safe outside margin (<strong>NOT a support vector</strong>).</li>
+<li>$0 &lt; \epsilon_i \le 1$: violates margin, still right class (<strong>SV</strong>).</li>
+<li>$\epsilon_i &gt; 1$: wrong side of hyperplane = <strong>misclassified (SV)</strong>.</li>
+</ul>
+<li><strong>Kernel Trick (SVM):</strong> $f(x) = \beta_0 + \sum_{i\in\mathcal{S}} \alpha_i K(x, x_i)$—computes similarities directly in high/$\infty$-D space without explicit coordinates.</li>
+<ul class='sub-list'>
+<li><strong>Linear</strong> ($\mathbf{x}_i^T\mathbf{x}_{i'}$, tune $C$): straight line (= SVC).</li>
+<li><strong>Polynomial</strong> ($(1+\mathbf{x}_i^T\mathbf{x}_{i'})^d$, tune $C, d$): curved boundary.</li>
+<li><strong>Radial / RBF</strong> ($\exp(-\gamma\|\mathbf{x}_i-\mathbf{x}_{i'}\|^2)$, tune $C, \gamma$): closed nonlinear loops (implicit $\infty$-D; huge $\gamma$ overfits!).</li>
+</ul>
+</ul>
+    </div>
+    <div class="trap-blk">
+      <div class="box-lbl trap-lbl">WATCH-OUT TRAPS</div>
+      <ul><li><strong>Support Vector Invariance:</strong> Moving a non-SV ($\epsilon_i = 0$) does <strong>ZERO</strong> to the boundary!</li><li><strong>CRITICAL $C$ Convention:</strong> Under budget $\sum\epsilon_i \le C$: <strong>Small $C$</strong> = narrow margin, fewer SVs, <strong>low bias / high variance</strong>; <strong>Large $C$</strong> = wide margin, MORE SVs, <strong>high bias / low variance</strong>. <em>(Note: <code>sklearn</code> <code>SVC(C=...)</code> uses the inverse loss penalty!)</em></li></ul>
+    </div>
+    <div class="chk-blk">
+      <div class="box-lbl chk-lbl">10-SECOND SELF-CHECK (TAP TO REVEAL)</div>
+      <details class="chk-det"><summary>1. <em>Point has $\epsilon_i = 1.5$. Is it misclassified? Is it a support vector?</em></summary><div class="chk-a"><strong>Check:</strong> <strong>Yes and Yes</strong> ($\epsilon_i &gt; 1$ crossed the hyperplane).</div></details><details class="chk-det"><summary>2. <em>In the budget form $\sum\epsilon_i \le C$, what happens to the margin as $C$ gets larger?</em></summary><div class="chk-a"><strong>Check:</strong> Margin gets <strong>wider</strong>, more support vectors, higher bias / lower variance.</div></details>
+    </div>
+  </div>
+</section>
+<section id="sec-9" class="sec-card">
+  <div class="sec-banner" style="background:#0369a1;">
+    <span class="sec-num">SECTION 9 / 10</span>
+    <h2>PCA &amp; Principal Components Regression</h2>
+  </div>
+  <div class="sec-body">
+    <div class="big-idea">
+      <div class="box-lbl big-lbl">THE BIG IDEA</div>
+      <p><strong>PCA</strong> is an <em>unsupervised</em> way to compress $p$ features into a few uncorrelated, maximum-variance directions. <strong>PCR</strong> then feeds the first $M$ PCs into ordinary linear regression.</p>
+    </div>
+    <div class="concepts-blk">
+      <div class="box-lbl con-lbl">KEY CONCEPTS</div>
+      <ul class='c-list'>
+<li><strong>Principal Components:</strong> $Z_m = \sum_{j=1}^p \phi_{jm} X_j$ maximizing $\text{Var}(Z_m)$ subject to unit-norm loadings $\sum\phi_{jm}^2 = 1$ and orthogonality to prior PCs.</li>
+<li><strong>Loadings vs. Scores:</strong> Loadings ($\phi$) = direction weights; Scores ($z$) = projected coordinates of each point. Both are <strong>unique up to a $\pm$ sign flip</strong>.</li>
+<li><strong>Pre-Processing:</strong> Always <strong>center</strong> columns; <strong>standardize (SD = 1)</strong> whenever variables have different units.</li>
+<li><strong>PVE &amp; Scree Plot:</strong> Max distinct PCs $= \min(n - 1, p)$. PVEs sum to $1.0$; choose component count at the <strong>Scree plot elbow</strong>.</li>
+<li><strong>PCR:</strong> OLS of $Y$ on $Z_1, \dots, Z_M$ ($M$ chosen via CV). Works well when high-variance $\mathbf{X}$ directions also explain $Y$. When $M = p$ ($n &gt; p$), PCR equals <strong>exact OLS</strong>.</li>
+</ul>
+    </div>
+    <div class="trap-blk">
+      <div class="box-lbl trap-lbl">WATCH-OUT TRAPS</div>
+      <ul><li><strong>PCR is NOT feature selection!</strong> Every PC combines <em>all</em> $p$ original variables.</li><li><strong>PCA is UNSUPERVISED</strong>—it never looks at $Y$, so top PCs aren&#x27;t guaranteed to predict $Y$.</li></ul>
+    </div>
+    <div class="chk-blk">
+      <div class="box-lbl chk-lbl">10-SECOND SELF-CHECK (TAP TO REVEAL)</div>
+      <details class="chk-det"><summary>1. <em>Dataset has $n = 30, p = 100$. Maximum possible PCs?</em></summary><div class="chk-a"><strong>Check:</strong> $\min(n - 1, p) = \min(29, 100) = \mathbf{29}$.</div></details><details class="chk-det"><summary>2. <em>Does PCR eliminate irrelevant original features?</em></summary><div class="chk-a"><strong>Check:</strong> <strong>No</strong>—every PC still loads on all $p$ raw predictors.</div></details>
+    </div>
+  </div>
+</section>
+<section id="sec-10" class="sec-card">
+  <div class="sec-banner" style="background:#334155;">
+    <span class="sec-num">SECTION 10 / 10</span>
+    <h2>Deep Learning (MLP, CNN, RNN)</h2>
+  </div>
+  <div class="sec-body">
+    <div class="big-idea">
+      <div class="box-lbl big-lbl">THE BIG IDEA</div>
+      <p>Stack layers of weighted sums + <strong>nonlinear activations</strong> (Sigmoid, ReLU) to learn ultra-flexible hierarchical patterns. Regularize heavily—and remember simpler models still win on small tabular datasets.</p>
+    </div>
+    <div class="concepts-blk">
+      <div class="box-lbl con-lbl">KEY CONCEPTS</div>
+      <ul class='c-list'>
+<li><strong>Hidden Units &amp; Activations:</strong> $A_k = g(w_{k0} + \sum w_{kj} X_j)$. Sigmoid $= \frac{e^z}{1+e^z}$; ReLU $= \max(0, z)$. Without nonlinear $g$, any multi-layer net collapses into plain linear regression!</li>
+<li><strong>Parameter Counting:</strong> Add <strong>$+1$ bias</strong> to every feeding layer:</li>
+<ul class='sub-list'>
+<li>1 hidden layer ($p \to K \to 1$): $(p + 1)K + (K + 1) = pK + 2K + 1$.</li>
+<li>General MLP: $\sum_{l=1}^{H+1} (L_{l-1} + 1) \cdot L_l$.</li>
+</ul>
+<li><strong>Training &amp; Regularization:</strong> Nonconvex loss (local minima) $\to$ iterative gradient descent + <strong>early stopping</strong>. Control overfitting with <strong>$L_1/L_2$ weight decay</strong> and <strong>Dropout</strong> (randomly disables units during <em>training only</em>; off at test time).</li>
+<li><strong>CNN (Images):</strong> <strong>Convolve-then-pool</strong> hierarchy (local spatial filters $\to$ downsampling).</li>
+<li><strong>RNN / LSTM (Sequences):</strong> Text, speech, time series with lag $L$; LSTM gates preserve long-term memory.</li>
+<li><strong>When to Use DL:</strong> Extremely large $n$ + interpretability not required. On small tabular data, Lasso or trees frequently beat deep nets.</li>
+</ul>
+    </div>
+    <div class="trap-blk">
+      <div class="box-lbl trap-lbl">WATCH-OUT TRAPS</div>
+      <ul><li>Forgetting the <strong>$+1$ bias</strong> per layer in MLP parameter counts!</li><li><strong>Dropout is OFF at test time</strong> (<code>model.eval()</code>), active only during training.</li><li>Always fit scalers on <strong>training data only</strong> to prevent data leakage.</li></ul>
+    </div>
+    <div class="chk-blk">
+      <div class="box-lbl chk-lbl">10-SECOND SELF-CHECK (TAP TO REVEAL)</div>
+      <details class="chk-det"><summary>1. <em>MLP with $p = 4$ inputs, $L_1 = 3$ hidden, $L_2 = 2$ hidden, $1$ output. Total parameters?</em></summary><div class="chk-a"><strong>Check:</strong> $(4+1)(3) + (3+1)(2) + (2+1)(1) = 15 + 8 + 3 = \mathbf{26}$.</div></details><details class="chk-det"><summary>2. <em>Which architecture for X-ray images vs. stock volume time series?</em></summary><div class="chk-a"><strong>Check:</strong> <strong>CNN</strong> for images; <strong>RNN / LSTM</strong> for time series.</div></details>
+    </div>
+  </div>
+</section>
+</body>
+</html>
