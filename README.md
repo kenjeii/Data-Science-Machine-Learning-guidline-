@@ -1,6 +1,6 @@
 # Quantitative & Engineering Study Guidelines
 
-An open-source, multi-field collection of self-contained study guides, formula references, visual diagnostic handbooks, algebra playbooks, and practice drills across **Data Science & Machine Learning** and **Systems Dynamics & Control**.
+An open-source, multi-field collection of self-contained study guides, formula references, visual diagnostic handbooks, algebra playbooks, and practice drills across **Data Science & Machine Learning**, **Systems Dynamics & Control**, and **Financial Engineering & Analytics**.
 
 ---
 
@@ -21,6 +21,14 @@ An open-source, multi-field collection of self-contained study guides, formula r
 │   ├── 08_Concept_Decoder.md / .pdf
 │   ├── 09_MCSQ_HighProb_and_Edge_Set.md / .pdf
 │   └── 10_Pocket_Commute_Reader.md / .html / .pdf
+├── financial-engineering-and-analytics/
+│   ├── README.md
+│   ├── 01_A4_Double_Sided_Cheatsheet.html / .pdf
+│   ├── 02_Detailed_Revision_Notes.md / .pdf
+│   ├── 03_Mock_Exam.md / .pdf
+│   ├── 04_Mock_Exam_Solutions.md / .pdf
+│   ├── 05_Cheatsheet_Study_Companion.md / .pdf
+│   └── 06_20_Must_Know_Concept_MCQs.md / .pdf
 └── systems-dynamics-and-control/
     ├── README.md
     ├── 01_Master_Study_Guide_and_Mock_Exam.pdf
@@ -45,6 +53,7 @@ An open-source, multi-field collection of self-contained study guides, formula r
 |---|---|---|
 | **Data Science & Machine Learning** | [data-science-and-machine-learning/](./data-science-and-machine-learning/README.md) | Statistical learning foundations, linear regression & diagnostics, classification, resampling, regularization, nonlinear modeling, trees & ensembles, SVMs, PCA/PCR, and deep learning. |
 | **Systems Dynamics & Control** | [systems-dynamics-and-control/](./systems-dynamics-and-control/README.md) | Laplace transforms, transfer functions, multi-input block diagrams, 2nd-order transient specs, steady-state error, Routh–Hurwitz stability, root locus, PID & Ziegler–Nichols tuning, and state-space feedback/observer design. |
+| **Financial Engineering & Analytics** | [financial-engineering-and-analytics/](./financial-engineering-and-analytics/README.md) | Fixed income valuation, duration & convexity, market risk & VaR, BIS standardized capital, credit risk & RAROC, risk-neutral PD & forward pricing, financial institutions & ALM, and money market benchmarks. |
 
 ---
 
@@ -75,3 +84,16 @@ An open-source, multi-field collection of self-contained study guides, formula r
 | [02_Exam_Question_Playbook_and_Algebra_Tricks.pdf](./systems-dynamics-and-control/02_Exam_Question_Playbook_and_Algebra_Tricks.pdf) | Exam-oriented 21-page calculation playbook across 10 question archetypes with zero-skipped-step algebra, pole/zero rules, $2\times 2$ & $3\times 3$ determinant/rank checks, and quick answer verification tricks. |
 | [03_Formula_Reference_and_MCSQ_Survival_Guide.pdf](./systems-dynamics-and-control/03_Formula_Reference_and_MCSQ_Survival_Guide.pdf) | Fast 13-page reference pairing general textbook forms side-by-side with convenient exam forms (Part A), plus 8 high-probability MCSQ concept buckets (Part B). |
 | [figures/](./systems-dynamics-and-control/figures) | 8 high-DPI annotated control system diagrams (block diagrams, 2nd-order damping, $s$-plane poles, root locus, PID/Ziegler–Nichols, state feedback & observer). |
+
+---
+
+### 3. Financial Engineering & Analytics ([Full Field Guide](./financial-engineering-and-analytics/README.md))
+
+| File | Description |
+|---|---|
+| [01_A4_Double_Sided_Cheatsheet.html](./financial-engineering-and-analytics/01_A4_Double_Sided_Cheatsheet.html) ([PDF](./financial-engineering-and-analytics/01_A4_Double_Sided_Cheatsheet.pdf)) | Ready-to-print 2-page A4 double-sided cheatsheet grouped into 3 priority zones (`P1.0`–`P3.4`) with scientific calculator shortcuts. |
+| [02_Detailed_Revision_Notes.md](./financial-engineering-and-analytics/02_Detailed_Revision_Notes.md) ([PDF](./financial-engineering-and-analytics/02_Detailed_Revision_Notes.pdf)) | Comprehensive 11-page revision notes with HW1/HW2 worked solutions, reconstructed lecture formulas, plain-English meanings, and MCQ glossary. |
+| [03_Mock_Exam.md](./financial-engineering-and-analytics/03_Mock_Exam.md) ([PDF](./financial-engineering-and-analytics/03_Mock_Exam.pdf)) | Full 6-page mock exam with 20 MCQs and 6 multi-part long calculation questions. |
+| [04_Mock_Exam_Solutions.md](./financial-engineering-and-analytics/04_Mock_Exam_Solutions.md) ([PDF](./financial-engineering-and-analytics/04_Mock_Exam_Solutions.pdf)) | Step-by-step 9-page mock exam solutions with explicit symbol definitions, general formulas, and 4 s.f. verified answers. |
+| [05_Cheatsheet_Study_Companion.md](./financial-engineering-and-analytics/05_Cheatsheet_Study_Companion.md) ([PDF](./financial-engineering-and-analytics/05_Cheatsheet_Study_Companion.pdf)) | 14-page 1-to-1 cheatsheet box decoder, 28 conceptual "why" Q&As, one-sentence term definitions, and 14 deep-thinking variations. |
+| [06_20_Must_Know_Concept_MCQs.md](./financial-engineering-and-analytics/06_20_Must_Know_Concept_MCQs.md) ([PDF](./financial-engineering-and-analytics/06_20_Must_Know_Concept_MCQs.pdf)) | 9-page pre-exam sprint with 20 fresh conceptual MCQs (`M1`–`M20`), plain-English Concept Bridge, and audio-friendly (TTS-ready) verbal term guide. |

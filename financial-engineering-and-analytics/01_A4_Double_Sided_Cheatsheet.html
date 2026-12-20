@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DSC 4107 Final Exam — Priority-Structured A4 Double-Sided Cheatsheet</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 5mm;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-size: 6.55pt;
+    line-height: 1.17;
+    color: #111;
+    background: #d9dee5;
+  }
+  .page {
+    width: 210mm;
+    height: 297mm;
+    padding: 4.5mm 5mm;
+    margin: 8mm auto;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.22);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  @media print {
+    body { background: #fff; }
+    .page {
+      width: 200mm;
+      height: 287mm;
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+    }
+    .no-print { display: none !important; }
+  }
+  .toolbar {
+    width: 210mm;
+    margin: 6mm auto -2mm auto;
+    padding: 6px 10px;
+    background: #7f1d1d;
+    color: #fff;
+    border-radius: 4px;
+    font-size: 8.8pt;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .toolbar button {
+    background: #f59e0b;
+    color: #111;
+    border: none;
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 8.5pt;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2.5px 5px;
+    margin-bottom: 3.5px;
+    border-radius: 2.5px;
+    color: #fff;
+  }
+  .header.p1 { background: #7f1d1d; }
+  .header.p23 { background: #0f5c5c; }
+  .header h1 {
+    font-size: 9pt;
+    letter-spacing: 0.25px;
+  }
+  .header .meta {
+    font-size: 6.7pt;
+    font-weight: 600;
+    opacity: 0.95;
+  }
+  .zone-banner {
+    font-size: 7.2pt;
+    font-weight: 700;
+    color: #fff;
+    padding: 1.8px 5px;
+    border-radius: 2px;
+    margin-bottom: 3px;
+    letter-spacing: 0.2px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .zone-banner.z2 { background: #0f5c5c; }
+  .zone-banner.z3 { background: #475569; margin-top: 3.5px; }
+  .cols3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 3mm;
+    align-content: start;
+  }
+  .cols3.fill { flex: 1; }
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: 2.8px;
+  }
+  .box {
+    border: 0.75px solid #94a3b8;
+    border-radius: 2.5px;
+    padding: 2.4px 3.6px;
+    background: #fff;
+  }
+  .box.p1 { border-color: #b91c1c; }
+  .box.p1-navy { border-color: #1e3a5f; }
+  .box.p2 { border-color: #0f766e; }
+  .box.p3 { border-color: #64748b; }
+  .box h2 {
+    font-size: 7pt;
+    color: #fff;
+    margin: -2.4px -3.6px 2px -3.6px;
+    padding: 1.2px 3.6px;
+    border-radius: 1.7px 1.7px 0 0;
+    letter-spacing: 0.15px;
+  }
+  .box.p1 h2 { background: #991b1b; }
+  .box.p1-navy h2 { background: #1e3a5f; }
+  .box.p2 h2 { background: #0f5c5c; }
+  .box.p3 h2 { background: #475569; }
+  .box h3 {
+    font-size: 6.65pt;
+    color: #1e293b;
+    margin-top: 1.8px;
+    margin-bottom: 0.8px;
+    border-bottom: 0.5px dotted #cbd5e1;
+  }
+  .f {
+    background: #f4f7fb;
+    border-left: 2px solid #1e3a5f;
+    padding: 1.2px 2.8px;
+    margin: 1.3px 0;
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: 6.85pt;
+    line-height: 1.18;
+  }
+  .box.p1 .f { border-left-color: #991b1b; background: #fef6f6; }
+  .box.p2 .f { border-left-color: #0f5c5c; background: #f2fafa; }
+  .box.p3 .f { border-left-color: #475569; background: #f8fafc; }
+  .warn {
+    background: #fff7ed;
+    border: 0.7px solid #ea580c;
+    border-radius: 2px;
+    padding: 1.5px 2.8px;
+    margin: 1.5px 0;
+    font-size: 6.45pt;
+  }
+  ul {
+    padding-left: 9px;
+    margin: 0.8px 0;
+  }
+  li { margin-bottom: 0.7px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 6.25pt;
+    margin: 1.2px 0;
+  }
+  th, td {
+    border: 0.5px solid #94a3b8;
+    padding: 0.9px 2px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #e2e8f0;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .b { font-weight: 700; }
+  .k {
+    display: inline-block;
+    border: 0.5px solid #475569;
+    background: #f1f5f9;
+    border-radius: 1.5px;
+    padding: 0 2px;
+    font-family: Consolas, monospace;
+    font-size: 6.1pt;
+    font-weight: 700;
+  }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    text-align: center;
+    font-size: 6.45pt;
+    line-height: 1.03;
+    margin: 0 1px;
+  }
+  .frac > span:first-child {
+    border-bottom: 0.6px solid #111;
+    padding: 0 1.3px;
+  }
+  .frac > span:last-child {
+    padding: 0 1.3px;
+  }
+  .tag {
+    display: inline-block;
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 0 2.5px;
+    border-radius: 1.5px;
+    font-weight: 700;
+    font-size: 6.1pt;
+  }
+  .side2 {
+    font-size: 6.25pt;
+    line-height: 1.13;
+  }
+  .side2 .f {
+    font-size: 6.5pt;
+    line-height: 1.14;
+    padding: 1px 2.5px;
+    margin: 1px 0;
+  }
+  .side2 .box {
+    padding: 2px 3.2px;
+  }
+  .side2 .box h2 {
+    font-size: 6.75pt;
+    margin: -2px -3.2px 1.6px -3.2px;
+    padding: 1px 3.2px;
+  }
+  .side2 .box h3 {
+    font-size: 6.4pt;
+    margin-top: 1.4px;
+    margin-bottom: 0.6px;
+  }
+  .side2 table { font-size: 6pt; }
+  .side2 th, .side2 td { padding: 0.7px 1.8px; }
+</style>
+</head>
+<body>
+
+<div class="toolbar no-print">
+  <span><b>DSC 4107 Priority-Structured Cheatsheet</b> — Side 1 = PRIORITY 1 (HW1+HW2 Core) | Side 2 Top = PRIORITY 2 (Supp+Lecture Formulas) | Side 2 Bottom = PRIORITY 3 (MCQ Concepts)</span>
+  <button onclick="window.print()">Print / Save PDF (2 Pages)</button>
+</div>
+
+<!-- ==================== SIDE 1: PRIORITY 1 ONLY ==================== -->
+<div class="page">
+  <div class="header p1">
+    <h1>SIDE 1 — PRIORITY 1: MUST-USE CORE FORMULAS (HW1 • HW2 • LECTURE EXERCISES)</h1>
+    <span class="meta">Col 1: Bonds &amp; Dur/Conv | Col 2: VaR, Stress &amp; Z-Table | Col 3: RAROC, PD &amp; Forwards</span>
+  </div>
+
+  <div class="cols3 fill">
+    <!-- SIDE 1 COL 1: HW1 FIXED INCOME -->
+    <div class="col">
+      <div class="box p1">
+        <h2>P1.0 Exam Rules &amp; Scientific Calculator Shortcuts</h2>
+        <ul>
+          <li><b>Rounding:</b> Final answers to <b>4 sig. figs</b> (unless told 4 d.p./2 d.p.). <b>NEVER round intermediates</b> — keep ≥6 d.p. or use <span class="k">STO</span>/<span class="k">M+</span>.</li>
+          <li><b>Show Work:</b> Write full algebraic formula + key intermediate values.</li>
+        </ul>
+        <h3>Fast Bond Pricing on Normal Scientific Calculator</h3>
+        <div class="f">
+          Let <i>r<sub>p</sub> = y/m</i>, <i>n = m·N</i>, <i>C<sub>per</sub> = cF/m</i>, <i>DF<sub>n</sub> = (1+r<sub>p</sub>)<sup>−n</sup></i>:<br>
+          <b>PVAF (Annuity Factor):</b> PVAF(r<sub>p</sub>, n) = Σ<sub>k=1..n</sub>(1+r<sub>p</sub>)<sup>−k</sup> = <span class="frac"><span>1 − DF<sub>n</sub></span><span>r<sub>p</sub></span></span><br>
+          <b>Bond Price:</b> P = C<sub>per</sub> · PVAF(r<sub>p</sub>, n) + F · DF<sub>n</sub>
+        </div>
+        <h3>Manual YTM Solver (HW1 Q1-6 — No Financial Calc!)</h3>
+        <div class="f">
+          <b>1. Starting Guess:</b> y<sub>0</sub> ≈ <span class="frac"><span>C + (F − P<sub>mkt</sub>)/N</span><span>(F + P<sub>mkt</sub>)/2</span></span><br>
+          <b>2. Bracket Price:</b> Test y<sub>1</sub> &lt; y<sub>2</sub> near y<sub>0</sub> so P(y<sub>1</sub>) &gt; P<sub>mkt</sub> &gt; P(y<sub>2</sub>).<br>
+          <b>3. Linear Interp:</b> y ≈ y<sub>1</sub> + <span class="frac"><span>P(y<sub>1</sub>) − P<sub>mkt</sub></span><span>P(y<sub>1</sub>) − P(y<sub>2</sub>)</span></span>(y<sub>2</sub> − y<sub>1</sub>)
+        </div>
+        <ul>
+          <li><i>Tip:</i> A 0.1% bracket (e.g. 7.9% &amp; 8.0%) matches exact YTM to all 4 s.f.!</li>
+        </ul>
+      </div>
+
+      <div class="box p1-navy">
+        <h2>P1.1 Bond Valuation (HW1 Q1)</h2>
+        <div class="f">
+          <b>Fixed Coupon (<i>m</i>/yr):</b> P = Σ<sub>k=1..n</sub> <span class="frac"><span>C<sub>per</sub></span><span>(1+y/m)<sup>k</sup></span></span> + <span class="frac"><span>F</span><span>(1+y/m)<sup>n</sup></span></span><br>
+          <b>Zero-Coupon:</b> P = <span class="frac"><span>F</span><span>(1+y)<sup>N</sup></span></span> &nbsp;|&nbsp; <b>Cont. Comp:</b> P = Σ<sub>t=1..N</sub> CF<sub>t</sub>·e<sup>−rt</sup><br>
+          <b>Step-Up / Unequal CFs:</b> P = Σ<sub>t=1..N</sub> <span class="frac"><span>CF<sub>t</sub></span><span>(1+y)<sup>t</sup></span></span>
+        </div>
+        <ul>
+          <li><b>Par/Prem/Disc:</b> c &gt; y ⇒ <b>Premium</b> (P &gt; F); c = y ⇒ <b>Par</b> (P = F); c &lt; y ⇒ <b>Discount</b> (P &lt; F).</li>
+          <li><b>Higher Payment Freq (e.g. quarterly vs annual):</b> For <b>premium</b> bond (c &gt; y), price is <b>HIGHER</b>; for discount bond (c &lt; y), price is lower; par stays F.</li>
+          <li><b>Continuous vs Discrete (same nominal r):</b> Higher EAR (e<sup>r</sup>−1 &gt; r) ⇒ <b>LOWER</b> bond price.</li>
+        </ul>
+      </div>
+
+      <div class="box p1-navy">
+        <h2>P1.2 Duration &amp; Convexity (HW1 Q2–Q3)</h2>
+        <p>Table cols: <i>t<sub>k</sub> = k/m</i> (yrs), <i>DF<sub>k</sub> = (1+y/m)<sup>−k</sup></i>, <i>PV<sub>k</sub> = CF<sub>k</sub>·DF<sub>k</sub></i>, <i>P<sub>0</sub> = Σ PV<sub>k</sub></i>.</p>
+        <div class="f">
+          <b>Macaulay Duration (yrs):</b> D = <span class="frac"><span>1</span><span>P<sub>0</sub></span></span> Σ<sub>k=1..n</sub> t<sub>k</sub>·PV<sub>k</sub> &nbsp; (Zero-coupon: D = N)<br>
+          <b>Modified Duration:</b> MD = <span class="frac"><span>D</span><span>1 + y/m</span></span> &nbsp; (% price drop per +1% yield)<br>
+          <b>Approx. ModDur (Δy = 10 bps = 0.001):</b><br>
+          Approx. MD = <span class="frac"><span>P<sub>−</sub> − P<sub>+</sub></span><span>2 · P<sub>0</sub> · Δy</span></span> &nbsp; (P<sub>+</sub> at y+Δy; P<sub>−</sub> at y−Δy)
+        </div>
+        <div class="f">
+          <b>Exact Convexity (yrs<sup>2</sup>):</b><br>
+          C = <span class="frac"><span>1</span><span>P<sub>0</sub>·m<sup>2</sup>·(1+y/m)<sup>2</sup></span></span> Σ<sub>k=1..n</sub> PV<sub>k</sub>·(k<sup>2</sup> + k)<br>
+          <b>Approx. Convexity (Δy = 100 bps = 0.01):</b><br>
+          Approx. C = <span class="frac"><span>P<sub>−</sub> + P<sub>+</sub> − 2P<sub>0</sub></span><span>P<sub>0</sub> · (Δy)<sup>2</sup></span></span>
+        </div>
+        <div class="f">
+          <b>Price Change (ΔP = P<sub>new</sub>−P<sub>0</sub>; ΔP/P = % change):</b><br>
+          • <b>Duration Only:</b> ΔP/P ≈ −MD · Δy<br>
+          • <b>Dur + Convexity:</b> ΔP/P ≈ −MD · Δy + ½ · C · (Δy)<sup>2</sup>
+        </div>
+        <div class="warn">
+          <b>Convexity Intuition (HW1 Q3-4):</b> True Price–Yield curve is <b>convex to origin</b>; Duration tangent lies <b>strictly below</b> it. Thus +½C(Δy)<sup>2</sup> &gt; 0 is <b>ALWAYS beneficial</b> to option-free bondholders: smaller loss when yields rise, larger gain when yields fall!
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDE 1 COL 2: HW2 Q1 VAR & Z-TABLE -->
+    <div class="col">
+      <div class="box p1-navy">
+        <h2>P1.3 Portfolio &amp; Equity VaR (HW2 Q1-1..4)</h2>
+        <ul>
+          <li><b>Balance Sheet:</b> V<sub>Asset</sub> = V<sub>A</sub> + V<sub>B</sub>; V<sub>Equity</sub> = V<sub>Asset</sub> − L.</li>
+          <li>Fixed liability L ⇒ <b>VaR<sub>Equity</sub> = VaR<sub>Asset</sub></b>. Weights: w<sub>i</sub> = V<sub>i</sub>/V<sub>Asset</sub>.</li>
+        </ul>
+        <div class="f">
+          <b>2-Asset Daily Volatility:</b><br>
+          σ<sub>p</sub> = √(w<sub>A</sub><sup>2</sup>σ<sub>A</sub><sup>2</sup> + w<sub>B</sub><sup>2</sup>σ<sub>B</sub><sup>2</sup> + 2w<sub>A</sub>w<sub>B</sub>ρ<sub>AB</sub>σ<sub>A</sub>σ<sub>B</sub>)<br>
+          <b>√T Rule (i.i.d. normal, μ = 0):</b><br>
+          VaR<sub>T,X%</sub> = DEAR × √T = V<sub>Asset</sub> · z<sub>X</sub> · σ<sub>p</sub> · √T<br>
+          <b>Non-Zero Means (indep. days):</b> VaR<sub>N</sub> = Σμ<sub>i</sub> + z<sub>X</sub>·√(Σσ<sub>i</sub><sup>2</sup>)
+        </div>
+        <ul>
+          <li><b>Definition:</b> Pr(L<sub>N</sub> ≤ VaR) = X% (L<sub>N</sub> &gt; 0 is loss; 1-day VaR = DEAR).</li>
+          <li><b>Trigger Check:</b> Compare VaR<sub>Equity</sub> vs threshold (e.g. 20% × V<sub>Equity</sub>).</li>
+        </ul>
+      </div>
+
+      <div class="box p1">
+        <h2>P1.4 Marginal/Component VaR &amp; Stress (HW2 Q1-5..10)</h2>
+        <h3>Risk Decomposition (Euler's Theorem)</h3>
+        <div class="f">
+          Cov(r<sub>A</sub>, r<sub>p</sub>) = w<sub>A</sub>σ<sub>A</sub><sup>2</sup> + w<sub>B</sub>ρ<sub>AB</sub>σ<sub>A</sub>σ<sub>B</sub> &nbsp; (symm. for B)<br>
+          <b>Per-$1 Marginal VaR</b> ($ VaR per $1 invested — for trades):<br>
+          ΔVaR<sub>i</sub><sup>($)</sup> = <span class="frac"><span>VaR<sub>p</sub></span><span>V<sub>Asset</sub>·σ<sub>p</sub><sup>2</sup></span></span>Cov(r<sub>i</sub>,r<sub>p</sub>) = z<sub>X</sub>√T·<span class="frac"><span>Cov(r<sub>i</sub>,r<sub>p</sub>)</span><span>σ<sub>p</sub></span></span><br>
+          <b>Weight-Deriv MVaR</b> (HW2 prompt form): ΔVaR<sub>i</sub><sup>(w)</sup> = <span class="frac"><span>VaR<sub>p</sub></span><span>σ<sub>p</sub><sup>2</sup></span></span>Cov(r<sub>i</sub>,r<sub>p</sub>)<br>
+          <b>Component VaR:</b> CVaR<sub>i</sub> = V<sub>i</sub>·ΔVaR<sub>i</sub><sup>($)</sup> = w<sub>i</sub>·ΔVaR<sub>i</sub><sup>(w)</sup><br>
+          <b>Mandatory Additivity Check:</b> CVaR<sub>A</sub> + CVaR<sub>B</sub> = VaR<sub>p</sub>
+        </div>
+        <ul>
+          <li><b>Trade Optimization (Q1-7):</b> To cut VaR most by selling $ΔW, sell the stock with <b>HIGHEST ΔVaR<sub>i</sub><sup>($)</sup></b>. Approx VaR cut = ΔW × ΔVaR<sub>i</sub><sup>($)</sup>.</li>
+        </ul>
+        <h3>Stress Testing &amp; Technical Insolvency (Q1-8..10)</h3>
+        <div class="f">
+          Recompute σ<sub>p,stress</sub> with crisis ρ &amp; σ → VaR<sub>stress</sub> = V<sub>Asset</sub>·z<sub>X</sub>·σ<sub>p,stress</sub>·√T<br>
+          <b>Insolvency:</b> Equity &lt; 0 ⇔ Loss &gt; V<sub>Equity</sub> ⇔ R<sub>T</sub> &lt; −V<sub>Equity</sub>/V<sub>Asset</sub><br>
+          z<sub>insolv</sub> = <span class="frac"><span>−V<sub>Equity</sub>/V<sub>Asset</sub></span><span>σ<sub>p,stress</sub>·√T</span></span> &nbsp;⇒&nbsp; Pr(Insolv) = Φ(z<sub>insolv</sub>)
+        </div>
+        <ul>
+          <li><b>Why Hist./Normal VaR Fails Survival Risk:</b> (1) Blind to loss severity beyond VaR (not Expected Shortfall); (2) Real crisis losses are <b>right-skewed &amp; fat-tailed</b>; (3) Correlations jump → 1 &amp; vol spikes in crises; (4) Backward-looking &amp; window effect; (5) Ignores fire-sale liquidity risk.</li>
+        </ul>
+      </div>
+
+      <div class="box p1-navy">
+        <h2>P1.5 Standard Normal Z-Score Quick Table</h2>
+        <table>
+          <tr><th>Conf. X% (1-tail)</th><th>z<sub>X</sub></th><th>Tail Φ(−z)</th><th>Common z</th><th>Φ(−z)</th></tr>
+          <tr><td>90.0%</td><td class="b">1.2816</td><td>10.00%</td><td>z = 2.00</td><td>2.275%</td></tr>
+          <tr><td>95.0%</td><td class="b">1.6449</td><td>5.00%</td><td>z = 2.50</td><td>0.621%</td></tr>
+          <tr><td>97.5%</td><td class="b">1.9600</td><td>2.50%</td><td>z = 2.78</td><td>0.272%</td></tr>
+          <tr><td>99.0%</td><td class="b">2.3263</td><td>1.00%</td><td>z = 3.00</td><td>0.135%</td></tr>
+          <tr><td>99.5%</td><td class="b">2.5758</td><td>0.50%</td><td>z = 3.074</td><td>0.106%</td></tr>
+          <tr><td>99.9%</td><td class="b">3.0902</td><td>0.10%</td><td>z = 3.50</td><td>0.023%</td></tr>
+          <tr><td>99.98% (AA)</td><td class="b">3.5401</td><td>0.02%</td><td>z = 4.00</td><td>0.0032%</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- SIDE 1 COL 3: HW2 Q2 RAROC & HW2 Q3 RISK-NEUTRAL PD -->
+    <div class="col">
+      <div class="box p1">
+        <h2>P1.6 RAROC Model &amp; Inversions (HW2 Q2 + Lec 4 Ex 4.5)</h2>
+        <div class="f">
+          <b>RAROC</b> = <span class="frac"><span>One-Year Net Loan Income</span><span>Economic Capital (Capital at Risk)</span></span> &nbsp; (Approve iff ≥ Hurdle h)
+        </div>
+        <div class="warn">
+          <b><span class="tag">EXAM TRAP</span> Check WHICH Capital-at-Risk Formula!</b><br>
+          <b>• HW2 Q2 (After-Tax — NO 1+R divisor):</b><br>
+          EL = PD × LGD × EAD<br>
+          NI<sub>after-tax</sub> = [(r<sub>lend</sub> − FTP + Fee − OPEX)×EAD − EL] × (1 − T)<br>
+          <b>CaR = EAD × Duration × ΔR</b><br>
+          <b>• Lecture 4 Ex 4.5 (Pre-Tax Eq 4.15–4.17 — WITH 1+R):</b><br>
+          NI = D(r<sub>A</sub> − r<sub>D</sub>) + F − OC − EL; &nbsp; EC = L<sub>α</sub> − EL<br>
+          <b>L<sub>α</sub> = D × <span class="frac"><span>Duration</span><span>1 + R</span></span> × Δm<sub>α</sub></b> &nbsp; (AA rating: PD 0.02% ⇒ α=<b>99.98%</b>)
+        </div>
+        <h3>Target RAROC = <i>h</i> Inversion Formulas (HW2 Q2-2..4)</h3>
+        <div class="f">
+          <b>1. Max LGD (fixed Dur):</b><br>
+          NI<sub>req</sub> = h·CaR &nbsp;⇒&nbsp; PreTax<sub>req</sub> = NI<sub>req</sub>/(1−T)<br>
+          EL<sub>max</sub> = GrossSpreadInc − PreTax<sub>req</sub> &nbsp;⇒&nbsp; LGD<sub>max</sub> = <span class="frac"><span>EL<sub>max</sub></span><span>PD · EAD</span></span><br>
+          <b>2. Max Duration (fixed LGD):</b><br>
+          CaR<sub>max</sub> = NI<sub>after-tax</sub> / h &nbsp;⇒&nbsp; Dur<sub>max</sub> = <span class="frac"><span>CaR<sub>max</sub></span><span>EAD · ΔR</span></span><br>
+          <b>3. Min Pre-Tax Warrant / Extra Yr-1 Income:</b><br>
+          ΔInc<sub>pre-tax</sub> = <span class="frac"><span>h·CaR − NI<sub>after-tax</sub></span><span>1 − T</span></span> = PreTax<sub>req</sub> − PreTax<sub>curr</sub>
+        </div>
+      </div>
+
+      <div class="box p1-navy">
+        <h2>P1.7 Risk-Neutral PD, Transition &amp; Forwards (HW2 Q3)</h2>
+        <h3>Cumulative &amp; Marginal PD (Lec 4 Eq 4.9–4.11 &amp; 4.14)</h3>
+        <div class="f">
+          p(s,t) = Pr(s &lt; τ ≤ t | τ &gt; s) &nbsp;|&nbsp; cp(t) = Pr(τ ≤ t) = p(0,t)<br>
+          <b>Product Rule:</b> 1 − cp(t<sub>n</sub>) = Π<sub>k=1..n</sub>[1 − p(t<sub>k−1</sub>, t<sub>k</sub>)]<br>
+          <b>Year-2 Marginal PD:</b> p(1,2) = <span class="frac"><span>cp(2) − cp(1)</span><span>1 − cp(1)</span></span>
+        </div>
+        <div class="f">
+          <b>Zero Recovery (R = 0, Ex 4.4):</b> cp(N) = 1 − <span class="frac"><span>B<sub>d</sub>(0,N)</span><span>B(0,N)</span></span> = 1 − (<span class="frac"><span>1+y</span><span>1+y<sub>d</sub></span></span>)<sup>N</sup><br>
+          <b>With Recovery R ∈ [0,1) (HW2 Q3-1):</b><br>
+          <b>cp(N) = <span class="frac"><span>1 − [(1 + S<sub>rf,N</sub>)/(1 + S<sub>d,N</sub>)]<sup>N</sup></span><span>1 − R</span></span></b>
+        </div>
+        <ul>
+          <li><b>Transition Matrix Row (Q3-3):</b> Default col = cp(1) (round to 2 d.p.). Stay Prob = 100% − Σ(all other states in row).</li>
+        </ul>
+        <h3>Forward Rates (T = 1) &amp; Multi-State Bond Pricing (Q3-4..5)</h3>
+        <div class="f">
+          <b>No-Arbitrage:</b> (1 + S<sub>1</sub>)(1 + f<sub>1,t</sub>)<sup>t−1</sup> = (1 + S<sub>t</sub>)<sup>t</sup><br>
+          <b>1-Yr Fwd:</b> f<sub>1,2</sub> = <span class="frac"><span>(1+S<sub>2</sub>)<sup>2</sup></span><span>1+S<sub>1</sub></span></span> − 1 &nbsp;|&nbsp; <b>2-Yr Fwd:</b> f<sub>1,3</sub> = √[<span class="frac"><span>(1+S<sub>3</sub>)<sup>3</sup></span><span>1+S<sub>1</sub></span></span>] − 1<br>
+          <b>Yr-1 Ex-Coupon Price (state <i>s</i>):</b> P<sub>T=1</sub>(s) = <span class="frac"><span>C</span><span>1+f<sub>1,2</sub><sup>(s)</sup></span></span> + <span class="frac"><span>C+F</span><span>(1+f<sub>1,3</sub><sup>(s)</sup>)<sup>2</sup></span></span><br>
+          <b>Default Value:</b> P<sub>D</sub> = R × F &nbsp;|&nbsp; <b>Exp. Val:</b> E[P<sub>T=1</sub>] = Σ<sub>s</sub> Pr(init→s)·P<sub>T=1</sub>(s)
+        </div>
+        <h3>ℙ vs ℚ Measure Critique (HW2 Q3-6 &amp; Q3-7)</h3>
+        <ul>
+          <li><b>ℙ (Real-World):</b> Historical frequencies → for <b>Risk Mgmt</b> (EL, Credit VaR, EC).</li>
+          <li><b>ℚ (Risk-Neutral):</b> Market spreads; embeds <b>credit risk premium (risk aversion/systematic clustering) + liquidity premium</b> → ONLY for <b>pricing/hedging</b>.</li>
+          <li><b>Fatal Flaw &amp; Bias:</b> Mixing ℚ-PD into ℙ-matrix destroys consistency. Since <b>PD<sup>ℚ</sup> ≫ PD<sup>ℙ</sup></b>, Credit Risk (EL / VaR) is <b>OVERESTIMATED</b>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SIDE 2: PRIORITY 2 (TOP) + PRIORITY 3 (BOTTOM) ==================== -->
+<div class="page side2">
+  <div class="header p23">
+    <h1>SIDE 2 — PRIORITY 2 (LIKELY LECTURE &amp; SUPP FORMULAS) &amp; PRIORITY 3 (MCQ / CONCEPTS)</h1>
+    <span class="meta">Top Zone (Teal): Secondary Calculation Formulas | Bottom Zone (Slate): MCQ &amp; Conceptual Reference</span>
+  </div>
+
+  <!-- ========== ZONE 2: PRIORITY 2 ========== -->
+  <div class="zone-banner z2">
+    <span>ZONE 2 — PRIORITY 2: LIKELY TO USE (Supplementary Derivations &amp; Non-HW Lecture Formulas)</span>
+    <span>BIS Capital • S1/S2/S3 • Cholesky MC • RiskMetrics • Loan Return • Altman Z • Logit • Refinancing</span>
+  </div>
+
+  <div class="cols3">
+    <!-- Z2 COL 1 -->
+    <div class="col">
+      <div class="box p2">
+        <h2>P2.1 Supp. Bond Calculus &amp; Compounding</h2>
+        <div class="f">
+          <b>Simple:</b> FV = P(1+nr) &nbsp;|&nbsp; <b>Compound (<i>m</i>/yr, <i>N</i> yrs):</b> FV = P(1+r/m)<sup>mN</sup><br>
+          <b>EAR:</b> r<sub>eff</sub> = (1+r/m)<sup>m</sup> − 1 &nbsp; (Continuous: e<sup>r</sup> − 1)<br>
+          <b>Discount Curve:</b> PV = Σ<sub>i=1..n</sub> CF<sub>i</sub> / (1 + R<sub>i</sub>/m)<sup>m·t<sub>i</sub></sup>
+        </div>
+        <div class="f">
+          <b>Supp Derivatives:</b> MD(R) = −<span class="frac"><span>1</span><span>P</span></span><span class="frac"><span>dP</span><span>dR</span></span>; &nbsp; CX(R) = <span class="frac"><span>1</span><span>P</span></span><span class="frac"><span>d<sup>2</sup>P</span><span>dR<sup>2</sup></span></span><br>
+          <b>Time-Form Convexity (Eq 12):</b> CX = <span class="frac"><span>1</span><span>P(1+R/m)<sup>2</sup></span></span> Σ PV<sub>i</sub>·t<sub>i</sub>(t<sub>i</sub>+<span class="frac"><span>1</span><span>m</span></span>)<br>
+          <b>CF-Level Link (Supp Eq 13):</b> CX<sub>i</sub>(R) = MD<sub>i</sub>(R) · <span class="frac"><span>t<sub>i</sub> + 1/m</span><span>1 + R/m</span></span>
+        </div>
+      </div>
+
+      <div class="box p2">
+        <h2>P2.2 Percentiles (S1–S3), Cov &amp; 2D Monte Carlo</h2>
+        <div class="f">
+          <b>Sorted sample x<sub>1</sub> &lt; … &lt; x<sub>n</sub>:</b><br>
+          • <b>S1:</b> ξ<sub>p</sub> = x<sub>⌈np⌉</sub> (if np int: x<sub>np</sub>)<br>
+          • <b>S2:</b> r = p(n+1) = k+d ⇒ ξ<sub>p</sub> = x<sub>k</sub>+d(x<sub>k+1</sub>−x<sub>k</sub>) &nbsp;[1/(n+1)≤p≤n/(n+1)]<br>
+          • <b>S3:</b> l = p(n−1)+1 = k+d ⇒ ξ<sub>p</sub> = x<sub>k</sub>+d(x<sub>k+1</sub>−x<sub>k</sub>) (Excel)<br>
+          <i>Discrete CDF:</i> ξ<sub>p</sub> = inf{x : F(x) ≥ p}.
+        </div>
+        <div class="f">
+          Cov(X,Y) = E(XY)−E(X)E(Y); &nbsp; ρ = Cov(X,Y)/(σ<sub>X</sub>σ<sub>Y</sub>)<br>
+          Var(Σa<sub>i</sub>X<sub>i</sub>) = Σa<sub>i</sub><sup>2</sup>Var(X<sub>i</sub>) + 2Σ<sub>i&lt;j</sub>a<sub>i</sub>a<sub>j</sub>Cov(X<sub>i</sub>,X<sub>j</sub>)<br>
+          <b>Unbiased Sample (÷ n−1):</b> Cov̂ = <span class="frac"><span>1</span><span>n−1</span></span>Σ(x<sub>k</sub>−x̄)(y<sub>k</sub>−ȳ)
+        </div>
+        <div class="f">
+          <b>Uniform U(a,b):</b> f(x)=1/(b−a) | <b>Inv Transform:</b> X = F<sup>−1</sup>(U)<br>
+          <b>2D Correlated Normal (Cholesky, indep. z<sub>1</sub>, z<sub>2</sub> ~ N(0,1)):</b><br>
+          x<sub>1</sub> = μ<sub>1</sub> + σ<sub>1</sub>z<sub>1</sub> &nbsp;|&nbsp; x<sub>2</sub> = μ<sub>2</sub> + σ<sub>2</sub>(ρz<sub>1</sub> + √(1−ρ<sup>2</sup>)·z<sub>2</sub>)
+        </div>
+      </div>
+    </div>
+
+    <!-- Z2 COL 2 -->
+    <div class="col">
+      <div class="box p2">
+        <h2>P2.3 RiskMetrics, Hist Sim &amp; BIS Capital (Lec 3)</h2>
+        <h3>Multi-Factor RiskMetrics (Ex 3.9) &amp; Historical Sim</h3>
+        <div class="f">
+          ΔQ ≈ Σ(∂Q/∂y<sub>i</sub>)Δy<sub>i</sub>; &nbsp; L = −ΔQ = ΣL<sub>i</sub>; &nbsp; DEAR = Q·DEAR<sub>U</sub><br>
+          <i>Sensitivities:</i> Bond −P·MD·Δy<sub>1</sub>; FX N<sub>FX</sub>Δy<sub>2</sub>; Stock N<sub>S</sub>Δy<sub>3</sub><br>
+          σ<sub>L</sub> = √(Σσ<sub>i</sub><sup>2</sup> + 2Σ<sub>i&lt;j</sub>ρ<sub>ij</sub>σ<sub>i</sub>σ<sub>j</sub>) ⇒ DEAR<sub>p</sub> = z<sub>X</sub>σ<sub>L</sub> = √(ΣDEAR<sub>i</sub><sup>2</sup>+2Σ<sub>i&lt;j</sub>ρ<sub>ij</sub>DEAR<sub>i</sub>DEAR<sub>j</sub>)<br>
+          <b>Hist. Sim (501d→500 scen):</b> v<sub>tom,i</sub> = v<sub>N</sub>(v<sub>i</sub>/v<sub>i−1</sub>); X% DEAR = −[(1−X%)N]th worst ΔQ
+        </div>
+        <h3>BIS Standardized Market Risk Capital (Ex 3.11–3.12)</h3>
+        <div class="f">
+          <b>FX Charge:</b> Cap<sub>FX</sub> = 8% × max(|Σ Long FX|, |Σ Short FX|)<br>
+          <b>Equity Charge:</b> Cap<sub>Eq</sub> = 4%×Gross + 8%×|Net|<br>
+          where Gross = Σ|L<sub>i</sub>|+Σ|S<sub>i</sub>| (unsys), Net = ΣL<sub>i</sub>−ΣS<sub>i</sub> (sys)<br>
+          <b>Fixed Income:</b> Specific (UST 0%, Junk 8%) + General (<b>Wt = MD·E(ΔR)</b>) + <b>Vertical Disallow</b> (same band: Disallow%×min(|L|,|S|)) + <b>Horizontal Disallow</b> (within/between time zones) + Residual net open.
+        </div>
+      </div>
+
+      <div class="box p2">
+        <h2>P2.4 Refinancing vs Reinvestment Math (Lec 1)</h2>
+        <ul>
+          <li><b>Refinancing Risk (Asset Mat &gt; Liab Mat):</b> Rolling short debt cost rises above fixed asset yield. <i>Ex 1.1:</i> 1-yr loan 9% funds 2-yr bond 10% ⇒ Yr1 +$1M, Yr2 (10%−r)100M ⇒ <b>2-yr loss if r &gt; 11%</b>.</li>
+          <li><b>Reinvestment Risk (Liab Mat &gt; Asset Mat):</b> Reinvested short asset falls below fixed funding cost. <i>Ex 1.2:</i> 2-yr loan 9% funds 1-yr bond 10% ⇒ Yr1 +$1M, Yr2 (c−9%)100M ⇒ <b>2-yr loss if c &lt; 8%</b>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Z2 COL 3 -->
+    <div class="col">
+      <div class="box p2">
+        <h2>P2.5 Loan Return, Altman Z, Logit &amp; MMR (Lec 4)</h2>
+        <h3>Return on a Loan (Saunders Eq 3.4, Ex 3.1)</h3>
+        <div class="f">
+          Loan Rate = BR + m &nbsp;|&nbsp; Effective Outlay: D* = D[1 − b(1−RR)]<br>
+          <b>Gross Return k:</b> 1+k = 1 + <span class="frac"><span>of + (BR+m)</span><span>1 − b(1−RR)</span></span> (w/ TVM on <i>of</i>: of(1+d))<br>
+          <b>Expected Return:</b> E(r) = q(1+k) + (1−q)R − 1 &nbsp; (q = Pr(τ&gt;1))
+        </div>
+        <ul>
+          <li>Removing <i>b</i> ↓ k; Eliminating <i>RR</i> ↑ k. Raise <i>q</i> via screening/credit rationing.</li>
+        </ul>
+        <h3>Altman's Z-Score (Ex 4.2), Logit (Ex 4.3) &amp; MMR</h3>
+        <div class="f">
+          <b>Altman Z:</b> Z = <b>1.2</b>X<sub>1</sub> + <b>1.4</b>X<sub>2</sub> + <b>3.3</b>X<sub>3</sub> + <b>0.6</b>X<sub>4</sub> + <b>1.0</b>X<sub>5</sub><br>
+          (X<sub>1</sub>=WC/TA, X<sub>2</sub>=RE/TA, X<sub>3</sub>=EBIT/TA, X<sub>4</sub>=MVEq/BVLTD, X<sub>5</sub>=Sales/TA)<br>
+          <b>Zones:</b> Z &gt; 2.99 Low | 1.81 ≤ Z ≤ 2.99 Grey | Z &lt; 1.81 High (Reject)<br>
+          <b>Logit PD:</b> P<sub>c</sub> = <span class="frac"><span>1</span><span>1 + e<sup>DS+c</sup></span></span> (DS→+∞ ⇒ P<sub>c</sub>→0; DS→−∞ ⇒ 1; c by MLE)<br>
+          <b>Mortality:</b> MMR<sub>i</sub> = <span class="frac"><span>$ bonds defaulting in Yr i</span><span>$ bonds surviving at start of Yr i</span></span> = p(i−1, i)
+        </div>
+      </div>
+
+      <div class="box p2">
+        <h2>P2.6 Fast Exam Sanity Checks</h2>
+        <ul>
+          <li><b>Bond:</b> c&gt;y ⇒ P&gt;F; c=y ⇒ P=F; c&lt;y ⇒ P&lt;F. <b>Dur:</b> 0 &lt; MD &lt; D &lt; N.</li>
+          <li><b>Conv:</b> Always &gt;0 (option-free). Dur+Conv drop &lt; Dur-only drop if Δy&gt;0.</li>
+          <li><b>VaR:</b> ρ&lt;1 ⇒ σ<sub>p</sub> &lt; w<sub>A</sub>σ<sub>A</sub>+w<sub>B</sub>σ<sub>B</sub>; always check ΣCVaR<sub>i</sub> = VaR<sub>p</sub>.</li>
+          <li><b>Fwds:</b> S<sub>1</sub>&lt;S<sub>2</sub>&lt;S<sub>3</sub> ⇒ f<sub>1,2</sub>&gt;S<sub>2</sub>, f<sub>1,3</sub>&gt;S<sub>3</sub>; lower rating ⇒ lower price.</li>
+          <li><b>Units:</b> 10 bps = 0.001; 100 bps = 0.01; 200 bps = 0.02.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== ZONE 3: PRIORITY 3 ========== -->
+  <div class="zone-banner z3">
+    <span>ZONE 3 — PRIORITY 3: LOW PRIORITY / MCQ &amp; CONCEPTUAL REFERENCE (Look Up Only If Asked!)</span>
+    <span>Benchmark Rates • Cash Securities • FI Roles &amp; Risk Taxonomy • Model Weaknesses</span>
+  </div>
+
+  <div class="cols3 fill">
+    <!-- Z3 COL 1 -->
+    <div class="col">
+      <div class="box p3">
+        <h2>P3.1 Benchmark Rates &amp; Derivatives (Lec 2)</h2>
+        <table>
+          <tr><th>Rate</th><th>Secured / Basis</th><th>Key Facts</th></tr>
+          <tr><td><b>ICE LIBOR</b></td><td>Unsecured; Polled (11–18 banks)</td><td>5 ccys (CHF,EUR,GBP,JPY,USD) × 7 tenors = 35 rates. Risk-free + bank credit risk.</td></tr>
+          <tr><td><b>Eff. Fed Funds</b></td><td>Unsecured (Fed-backed); Transacted</td><td>Wtd avg O/N excess reserves. True risk-free; limited to banks/GSEs.</td></tr>
+          <tr><td><b>GCF-Repo</b></td><td><b>Secured</b>; Transacted (DTCC)</td><td>Collateral: on-the-run UST, Agency Notes, Agency MBS. Broader access.</td></tr>
+        </table>
+        <ul>
+          <li><b>Eurodollar (LIBOR) Futures (CME):</b> 3M LIBOR, <b>$1M</b>, <b>act/360</b>, <b>$25/bp</b>. 40 qtrly (20 liquid, 3rd Wed Mar/Jun/Sep/Dec) + 4 serial.</li>
+          <li><b>LIBOR FRA:</b> OTC, bilateral, non-collateralized, <b>act/360</b> (=1-period swap). <i>Futures vs Forwards diff:</i> stochastic discount rate.</li>
+          <li><b>LIBOR Swap:</b> Fixed semi-annual <b>30/360</b>; Float qtrly <b>act/360</b>.</li>
+          <li><b>Tenor Basis Swap:</b> 6M LIBOR trades at positive spread over 3M (less frequent pay → more counterparty risk); both <b>act/360</b>.</li>
+          <li><b>FF Futures (CME):</b> <b>$5M</b> notional, 36 monthly contracts.</li>
+          <li><b>OIS:</b> Fix vs 3M arith avg daily FF, qtrly, <b>act/360</b> both legs, liquid ≤5y. Global: <b>EONIA</b>(EUR), <b>SONIA</b>(GBP), <b>SARON</b>(CHF), <b>Mutan</b>(JPY).</li>
+          <li><b>LIBOR–OIS Spread:</b> 3M LIBOR − 3M OIS (&gt;0); interbank credit stress.</li>
+          <li><b>Fed 3 Tools:</b> Open Mkt Ops (<b>FOMC</b>); Discount Rate &amp; Reserve Req (<b>Board</b>).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Z3 COL 2 -->
+    <div class="col">
+      <div class="box p3">
+        <h2>P3.2 Cash Securities, Spreads &amp; OAS (Lec 2)</h2>
+        <ul>
+          <li><b>US Treasuries ("Cash"):</b> US Dept. of Treasury, AAA (S&amp;P/Moody's/Fitch), top collateral, <b>22 Primary Dealers</b>. <b>10-yr UST</b> = THE benchmark.</li>
+          <li><b>UST Types:</b> T-bills (&lt;1y, zero); T-notes (2–10y, semi); T-bonds (20–30y, semi); TIPS (5/10/30y inflation); FRN (2y, 13-wk T-bill high rate).</li>
+          <li><b>US Agencies (MTNs):</b> GSEs (Fannie Mae, Freddie Mac, 12 FHLBanks, Farm Credit). <b>Bullets</b> (no call; spread over UST) vs <b>Callables</b> (embedded option e.g. <code>5yNC1y</code>; higher yield → <b>OAS</b>).</li>
+          <li><b>Nominal Yield Spread (YTM<sub>corp</sub>−YTM<sub>UST</sub>) 2 Weaknesses:</b> (1) Ignores term structure &amp; intermediate CF differences; (2) Ignores embedded optionality. <b>OAS</b> adjusts for optionality.</li>
+        </ul>
+      </div>
+
+      <div class="box p3">
+        <h2>P3.3 Model Weaknesses &amp; Conceptual Traps</h2>
+        <ul>
+          <li><b>Uncorrelated ⇏ Independent:</b> Ex 3.5: X<sub>1</sub>∈{−1,0,1} symm, X<sub>2</sub>=X<sub>1</sub><sup>2</sup> ⇒ Cov=0, dependent!</li>
+          <li><b>RiskMetrics:</b> Assumes linearity &amp; symmetric normal losses (ignores right-skewed crisis tails &amp; options).</li>
+          <li><b>Historical Sim:</b> Backward-looking; small N=500 → wide CI; <b>window effect</b> (sudden VaR drop when crisis day exits window).</li>
+          <li><b>Monte Carlo:</b> Computationally slow (full revaluation per draw).</li>
+          <li><b>Altman Z:</b> Binary (ignores payment delays); non-stationary weights; ignores business cycle. <b>MMR:</b> Backward-looking; sample-sensitive.</li>
+          <li><b>Loan Return:</b> Cannot raise <i>k</i> and <i>q</i> simultaneously (high interest causes default). <b>Expert System:</b> Borrower (Reputation, Leverage, Earnings vol, Collateral) + Market (Business cycle, IR level).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Z3 COL 3 -->
+    <div class="col">
+      <div class="box p3">
+        <h2>P3.4 FI Roles &amp; Risk Taxonomy (Lec 1)</h2>
+        <ul>
+          <li><b>Sell Side:</b> Brokers, Dealers, Investment banks. <b>Buy Side:</b> Mutual/pension/hedge funds, Insurers, Corps, Endowments. <b>Middle Side:</b> Central banks (Fed, HKMA, PBoC, BoE, ECB, BoJ) &amp; Regulators (SFC, CSRC, SEC, FSA).</li>
+          <li><b>Quiz Facts:</b> Gov bonds issued by <b>Treasury</b> (e.g. UK HM Treasury), NOT Fed/SEC/HKEX. <b>HSBC</b> = Commercial bank + Broker + Dealer + Asset Mgr (<b>All</b>).</li>
+          <li><b>FI Dual Role:</b> (1) <b>Broker</b> (agent/monitor); (2) <b>Asset Transformer</b> (issues liquid <i>secondary securities</i> backed by corporate <i>primary securities</i>).</li>
+          <li><b>Frictions Reduced:</b> Info cost (delegated monitor/producer), liquidity/price risk (diversification), transaction cost (bulk), maturity mismatch.</li>
+          <li><b>Special Services:</b> Monetary transmission, credit allocation (GSE), intergenerational wealth transfer, payment clearing, denomination intermediation.</li>
+          <li><b>Net Regulatory Burden</b> = Private Cost of Regs − Private Benefit to FIs.</li>
+          <li><b>Why Manage Risk?</b> Societal stability; Shareholder: lower tax, market access, lower bankruptcy costs (fire-sales, reputation, legal fees). <b>ALM:</b> manage A&amp;L mismatch (A&gt;L).</li>
+          <li><b>Banking Book</b> (investment: illiquid, long-term) vs <b>Trading Book</b> (liquid, short-term, derivatives).</li>
+          <li><b>Credit Risk:</b> Default risk vs Spread risk (downgrade). <i>Firm-specific</i> (diversifiable), <i>Contagion</i> (partly diversifiable), <i>Systematic</i> (<b>NOT</b> diversifiable).</li>
+          <li><b>Other Risks:</b> <b>OBS</b> (contingent, avoids reg taxes); <b>FX</b> (match amount AND duration); <b>Sovereign</b> (gov interference, Greece 2010); <b>Tech</b> (no cost savings) vs <b>Op</b> (system breakdown, HSBC disc); <b>Liquidity</b> (fire-sale, Lehman); <b>Insolvency</b> (outcome of other risks).</li>
+          <li><b>Risk Interaction:</b> Positively correlated risks ⇒ summing individual effects <b>UNDERESTIMATES</b> combined risk (neg. corr ⇒ overestimates).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
