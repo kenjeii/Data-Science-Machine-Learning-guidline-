@@ -1,6 +1,6 @@
 # Quantitative & Engineering Study Guidelines
 
-An open-source, multi-field collection of self-contained study guides, formula references, visual diagnostic handbooks, algebra playbooks, and practice drills across **Data Science & Machine Learning**, **Systems Dynamics & Control**, and **Financial Engineering & Analytics**.
+An open-source, multi-field collection of self-contained study guides, formula references, visual diagnostic handbooks, algebra playbooks, and practice drills across **Data Science & Machine Learning**, **Systems Dynamics & Control**, **Advanced Statistics**, and **Financial Engineering & Analytics**.
 
 ---
 
@@ -29,20 +29,30 @@ An open-source, multi-field collection of self-contained study guides, formula r
 │   ├── 04_Mock_Exam_Solutions.md / .pdf
 │   ├── 05_Cheatsheet_Study_Companion.md / .pdf
 │   └── 06_20_Must_Know_Concept_MCQs.md / .pdf
-└── systems-dynamics-and-control/
+├── systems-dynamics-and-control/
+│   ├── README.md
+│   ├── 01_Master_Study_Guide_and_Mock_Exam.pdf
+│   ├── 02_Exam_Question_Playbook_and_Algebra_Tricks.pdf
+│   ├── 03_Formula_Reference_and_MCSQ_Survival_Guide.pdf
+│   └── figures/
+│       ├── fig1_block_diagrams.png
+│       ├── fig2_second_order_damping.png
+│       ├── fig3_splane_pole_responses.png
+│       ├── fig4_root_locus_cases.png
+│       ├── fig5_adding_pole_vs_zero.png
+│       ├── fig6_pid_zn_tuning.png
+│       ├── fig7_state_feedback_observer.png
+│       └── fig8_third_pole_and_zero.png
+└── advanced-statistics/
     ├── README.md
-    ├── 01_Master_Study_Guide_and_Mock_Exam.pdf
-    ├── 02_Exam_Question_Playbook_and_Algebra_Tricks.pdf
-    ├── 03_Formula_Reference_and_MCSQ_Survival_Guide.pdf
-    └── figures/
-        ├── fig1_block_diagrams.png
-        ├── fig2_second_order_damping.png
-        ├── fig3_splane_pole_responses.png
-        ├── fig4_root_locus_cases.png
-        ├── fig5_adding_pole_vs_zero.png
-        ├── fig6_pid_zn_tuning.png
-        ├── fig7_state_feedback_observer.png
-        └── fig8_third_pole_and_zero.png
+    ├── 01_Comprehensive_Study_Notes.pdf
+    ├── 02_Compound_Mock_Exam_and_Solutions.pdf
+    ├── 03_Challenging_Compound_Problems.pdf
+    ├── 04_Complete_Worked_Question_Bank_By_Topic.pdf
+    ├── 05_Last_Minute_Recite_List_and_Must_Test_Tricks.pdf
+    ├── 06_Skills_Tricks_and_Indirect_Steps_Mastery_Guide.pdf
+    ├── 07_Complete_Exam_Study_Pack.pdf
+    └── 08_Bookwork_and_Abstract_Concepts_Guide.md
 ```
 
 ---
@@ -53,6 +63,7 @@ An open-source, multi-field collection of self-contained study guides, formula r
 |---|---|---|
 | **Data Science & Machine Learning** | [data-science-and-machine-learning/](./data-science-and-machine-learning/README.md) | Statistical learning foundations, linear regression & diagnostics, classification, resampling, regularization, nonlinear modeling, trees & ensembles, SVMs, PCA/PCR, and deep learning. |
 | **Systems Dynamics & Control** | [systems-dynamics-and-control/](./systems-dynamics-and-control/README.md) | Laplace transforms, transfer functions, multi-input block diagrams, 2nd-order transient specs, steady-state error, Routh–Hurwitz stability, root locus, PID & Ziegler–Nichols tuning, and state-space feedback/observer design. |
+| **Advanced Statistics** | [advanced-statistics/](./advanced-statistics/README.md) | Probability & transformations, MGFs, order statistics, convergence & asymptotics (CLT, Slutsky, Delta Method), MLE, Fisher information & CRLB, sufficiency, Type I/II errors & power, sample size, and Likelihood Ratio Tests. |
 | **Financial Engineering & Analytics** | [financial-engineering-and-analytics/](./financial-engineering-and-analytics/README.md) | Fixed income valuation, duration & convexity, market risk & VaR, BIS standardized capital, credit risk & RAROC, risk-neutral PD & forward pricing, financial institutions & ALM, and money market benchmarks. |
 
 ---
@@ -87,7 +98,22 @@ An open-source, multi-field collection of self-contained study guides, formula r
 
 ---
 
-### 3. Financial Engineering & Analytics ([Full Field Guide](./financial-engineering-and-analytics/README.md))
+### 3. Advanced Statistics ([Full Field Guide](./advanced-statistics/README.md))
+
+| File | Description |
+|---|---|
+| [01_Comprehensive_Study_Notes.pdf](./advanced-statistics/01_Comprehensive_Study_Notes.pdf) | Formula-first 12-page study notes covering probability, convergence, point estimation, Fisher info/CRLB, sufficiency, hypothesis testing, and LRTs. |
+| [02_Compound_Mock_Exam_and_Solutions.pdf](./advanced-statistics/02_Compound_Mock_Exam_and_Solutions.pdf) | Full-length 6-page compound-set mock exam (5 multi-part problems) with formula-first solutions. |
+| [03_Challenging_Compound_Problems.pdf](./advanced-statistics/03_Challenging_Compound_Problems.pdf) | 5-page distinction-level compound problem set with complete step-by-step solutions. |
+| [04_Complete_Worked_Question_Bank_By_Topic.pdf](./advanced-statistics/04_Complete_Worked_Question_Bank_By_Topic.pdf) | Zero-skip 40-page topic-by-topic worked question bank with Distribution Primer and 6 calculus/algebra survival tricks. |
+| [05_Last_Minute_Recite_List_and_Must_Test_Tricks.pdf](./advanced-statistics/05_Last_Minute_Recite_List_and_Must_Test_Tricks.pdf) | High-density 5-page rapid-review sheet with master distributions table, 5 bridges, 8 math tricks, convergence tree, estimator verdicts, and 10-row LRT matrix. |
+| [06_Skills_Tricks_and_Indirect_Steps_Mastery_Guide.pdf](./advanced-statistics/06_Skills_Tricks_and_Indirect_Steps_Mastery_Guide.pdf) | Expanded 30-page mastery guide unpacking every indirect inferring step, 7 end-to-end PDF-to-LRT distribution pipelines, and 26 calculus & algebra rules. |
+| [07_Complete_Exam_Study_Pack.pdf](./advanced-statistics/07_Complete_Exam_Study_Pack.pdf) | Consolidated 24-page formula-first pack combining study notes, mock exam, and challenging problems. |
+| [08_Bookwork_and_Abstract_Concepts_Guide.md](./advanced-statistics/08_Bookwork_and_Abstract_Concepts_Guide.md) | Complete Markdown bookwork checklist (definitions, axioms, theorems, proofs) plus 7 deep mental models for solving unseen high-order problems. |
+
+---
+
+### 4. Financial Engineering & Analytics ([Full Field Guide](./financial-engineering-and-analytics/README.md))
 
 | File | Description |
 |---|---|
